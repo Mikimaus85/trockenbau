@@ -1,0 +1,15 @@
+{
+  "appId": "de.bojanic.trockenbau",
+  "appName": "TB Finanzen",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "never",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
