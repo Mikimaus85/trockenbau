@@ -68,7 +68,7 @@ th,td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--line);white
 .doc .top{display:flex;justify-content:space-between;gap:10px}.doc .top b{white-space:nowrap}.doc .top>span:first-child{flex:1 1 0;overflow-wrap:anywhere}.doc .top>span:last-child{flex:0 1 auto;max-width:50%}.doc .badge{white-space:normal;text-align:center}
 .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:2px 9px;background:var(--abg);color:var(--acc)}
 .badge.ok{background:var(--gbg);color:var(--green)}.badge.bad{background:var(--rbg);color:var(--red)}.badge.wait{background:var(--obg);color:var(--orange)}.badge.off{background:var(--line);color:var(--mut)}
-.tag{font-size:11px;font-weight:700;color:var(--acc);background:var(--abg);border-radius:8px;padding:1px 6px}
+.tag{font-size:11px;font-weight:700;color:var(--acc);background:var(--abg);border-radius:8px;padding:1px 6px}.tag.r{color:var(--red);background:var(--rbg)}.tag.o{color:var(--orange);background:var(--obg)}.tag.g{color:var(--green);background:var(--gbg)}table.tbl td,table.tbl th{text-align:left;white-space:normal;vertical-align:top;font-size:13px;padding:6px 4px;border-bottom:1px solid var(--line)}
 .ln{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
 .lnh{display:flex;justify-content:space-between;align-items:center;gap:6px}.lnh span{display:flex;gap:4px}
 .g3{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,1fr);gap:8px}
@@ -237,7 +237,7 @@ const POTS=[['v','Umsatzsteuer'],['k','Körperschaftsteuer + Soli'],['g','Gewerb
 const CO_F=[['name','Firmenname mit Rechtsform','z. B. Muster Trockenbau GmbH'],['street','Straße und Hausnummer',''],['city','PLZ und Ort','z. B. 63065 Offenbach am Main'],['seat','Sitz der Gesellschaft','z. B. Offenbach am Main'],['court','Registergericht','z. B. Amtsgericht Offenbach'],['hrb','Handelsregisternummer','z. B. HRB 12345'],['gf','Geschäftsführer (alle, Vor- und Nachname)',''],['stnr','Steuernummer',''],['ustid','USt-IdNr.','DE…'],['phone','Telefon',''],['mail','E-Mail (auch Absender der E-Rechnung)',''],['web','Website (erscheint auf Angeboten, Rechnungen und Mahnungen)','z. B. www.muster-trockenbau.de'],['bank','Bank',''],['iban','IBAN',''],['bic','BIC','']];
 const D=()=>({v:1,setup:0,ts:0,set:{co:{name:'',street:'',city:'',seat:'',court:'',hrb:'',gf:'',stnr:'',ustid:'',phone:'',mail:'',web:'',bank:'',iban:'',bic:''},vm:'soll',eb:'inv',uva:'m',dfv:0,vu:'',heb:'',mz:'3,5',soli:'5,5',bw:'70',gwg:'800',py:{},bal0:'',r0:{v:'',k:'',g:''},sy:String(new Date().getFullYear()),ecv:2,ai:1,res:'0',fx:FX(),fxv:2,tv:3,sk:'2',skDays:'7',skOn:1,nl:[{id:'n1',ab:'',pc:''}],zpAuto:1,zp:ZP(),bog1:'',bog2:'',bogTop:'90',bogTop2:'30',bogBot:'30',bogHead:1,bogFoot:1,bogAng:0,sbDef:'0',sbY:'5',lockMin:'5',awayMin:'1',bz:'1,52',mFrist:'10',ndocs:NDOCS.slice(),stdK:'38',dv:{ber:'',man:'',skr:'03',len:'4',wj:'01'},acc:{},lastBk:0,bl:'',days:'14',angDays:'30',resName:'Rücklagenkonto',logo:'',logoW:0,logoH:0,ecat:ECAT0.slice()},cat:CAT(),txt:TXT(),cust:[],ang:[],inv:[],inc:[],exp:[],tr:[],pay:[],mv:[],skip:[],subs:[],tz:[],bh:[],bt:[],pend:[],bvs:[]});
 const KEYS=['set','cat','txt','cust','ang','inv','inc','exp','tr','pay','mv','skip','subs','tz','bh','bt','pend','bvs','inbox','inlog'];
-const HAS_CLAUDE=!!(window.claude&&window.claude.use),NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()),APPV='2.1.0';
+const HAS_CLAUDE=!!(window.claude&&window.claude.use),NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()),APPV='2.2.0';
 /* Anbieter-Angaben für Impressum und Datenschutz: kommen aus der Datei anbieter.js (eigenständige Version) */
 const VENDOR={name:'Miroslav Bojanic',street:'Auf den Hirtenwiesen 7',city:'63165 Mühlheim am Main',mail:'bojanicm041285@gmail.com',phone:'',web:'https://mikimaus85.github.io/trockenbau/'};
 const NDOCS=['Freistellungsbescheinigung § 48b EStG','Bescheinigung USt 1 TG (§ 13b UStG)','Unbedenklichkeitsbescheinigung Krankenkasse','Unbedenklichkeitsbescheinigung SOKA-BAU','Unbedenklichkeitsbescheinigung BG BAU','Mindestlohn-Erklärung','Gewerbeanmeldung / Handwerksrolle','Nachweis Betriebshaftpflicht'];
@@ -478,7 +478,7 @@ function attFinish(e,cb){if(ATT.add.length)toast('Beleg wird gespeichert …');r
 
 /* ================= Ansicht ================= */
 let tab='home',YEAR=new Date().getFullYear(),DR=null,EDIT=null,BS='',CATQ='',CATG='',DOCF='offen',MON=new Date().getMonth()+1;
-const TABS=[['home','⌂','Start'],['ang','✎','Angebot'],['inv','▤','Rechnung'],['inc','＋','Eingang'],['exp','－','Ausgabe'],['acc','€','Konto'],['res','◫','Rücklage'],['rep','▦','Berichte'],['set','⚙','Einstell.']],TAB2=['acc','res','rep','set','kd','more','inb','legal'];
+const TABS=[['home','⌂','Start'],['ang','✎','Angebot'],['inv','▤','Rechnung'],['inc','＋','Eingang'],['exp','－','Ausgabe'],['acc','€','Konto'],['res','◫','Rücklage'],['rep','▦','Berichte'],['set','⚙','Einstell.']],TAB2=['acc','res','rep','set','kd','more','inb','legal','ds'];
 const row=(a,b,c)=>`<div class="row"><span>${a}</span><b class="${c||''}">${b}</b></div>`;
 const fld=(l,h)=>`<label>${l}${h}</label>`;
 const opts=(a,sel)=>a.map(o=>{const v=Array.isArray(o)?o[0]:o,l=Array.isArray(o)?o[1]:o;return `<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(l)}</option>`}).join('');
@@ -518,7 +518,7 @@ VIEWS.home=()=>{const c=calc(S,YEAR),s=S.set,op=openInv(),oa=S.ang.filter(a=>a.s
  if(so.length)h+=hint('<b>Nachweise laufen in den nächsten 30 Tagen ab:</b> '+so.map(fm).join('; ')+'. Rechtzeitig neu anfordern.'+(ex.length?'':go))}
  if(S.inv.length+S.exp.length>=5&&Date.now()-(+S.set.lastBk||0)>30*864e5)h+=info(`<b>Datensicherung:</b> ${S.set.lastBk?'Die letzte Sicherung ist über 30 Tage alt.':'Es gibt noch keine Sicherungsdatei.'} <button class="sec sm" data-a="bkZip">Jetzt komplett sichern</button>`);
  if(c.hebMiss)h+=hint('Der Gewerbesteuer-Hebesatz fehlt. Bitte unter Einstellungen eintragen, sonst fehlt die Gewerbesteuer-Rücklage.');
- h+=`<div class="btns"><button class="pr" data-a="newDoc" data-k="ang">Neues Angebot</button><button class="pr" data-a="newDoc" data-k="inv">Neue Rechnung</button><button class="gr" data-a="go" data-t="inc">Zahlungseingang</button><button class="or" data-a="go" data-t="exp">Ausgabe</button></div><button class="sec" style="margin-bottom:6px" data-a="kdList">Kunden (${S.cust.length})</button>`+archHint()+inbHint()+todoView();
+ h+=`<div class="btns"><button class="pr" data-a="newDoc" data-k="ang">Neues Angebot</button><button class="pr" data-a="newDoc" data-k="inv">Neue Rechnung</button><button class="gr" data-a="go" data-t="inc">Zahlungseingang</button><button class="or" data-a="go" data-t="exp">Ausgabe</button></div><button class="sec" style="margin-bottom:6px" data-a="kdList">Kunden (${S.cust.length})</button>`+archHint()+inbHint()+dsHint()+todoView();
  h+=card(row('Geschäftskonto (laut App)',eur(c.bal))+row(esc(s.resName),eur(c.resBal))+row(`Offene Forderungen fällig (${op.filter(v=>dueOpen(v)>0.005).length})`,eur(sum(op,dueOpen)),'o')+(sum(op,sbOpen)?row('Sicherheitseinbehalte (später fällig)',eur(sum(op,sbOpen))):'')+row(`Offene Angebote (${oa.length}, netto)`,eur(sum(oa,a=>a.net)))+row('Umsatz netto '+YEAR,eur(c.erl))+row('Ergebnis vor Steuern '+YEAR,eur(c.profit),c.profit<0?'r':''));
  h+=monthChart(YEAR)+(openInv().length?agingHtml():'')+liqView();
  h+=`<div class="card"><b>Auf das ${esc(s.resName)} überweisen</b>${potTable(c)}</div>`;
@@ -661,6 +661,7 @@ VIEWS.set=()=>{const s=S.set;let h='<h1>Einstellungen</h1>';
  h+=`<h2>Sicherheit</h2><div class="card">${row('Verschlüsselung','AES-256-GCM')}${row('Schlüssel aus Passwort','PBKDF2-SHA-256, 600.000 Runden')}${row('Passwort zuletzt geändert',META?new Date(META.at).toLocaleDateString('de-DE'):'–')}${SS('Automatisch sperren nach Inaktivität','lockMin',[['2','2 Minuten'],['5','5 Minuten'],['10','10 Minuten'],['15','15 Minuten'],['30','30 Minuten']])}${SS('Sperren, wenn die App verlassen wurde','awayMin',[['0','sofort'],['1','nach 1 Minute'],['5','nach 5 Minuten']])}<div class="btns"><button class="sec" data-a="pwChange">Passwort ändern</button><button class="sec" data-a="recNew">Neuer Wiederherstellungscode</button></div><button class="pr" data-a="lockNow">Jetzt sperren</button>${HAS_CLAUDE?SS('Belege automatisch mit Claude lesen (Fotos, Scans, PDF)','ai',[['1','ja, über mein Claude-Konto'],['0','nein, nur Text aus PDF in der App auslesen']]):''}<p class="note">Alle Daten und Belege sind auf dem Gerät und in der Cloud verschlüsselt. Nur mit Passwort oder Wiederherstellungscode lassen sie sich öffnen. Nach drei Fehlversuchen wartet die App, mit jedem weiteren Versuch länger.</p></div>`;
  if(!HAS_CLAUDE)h+=`<h2>KI-Belegerkennung (optional)</h2><div class="card"><p class="note" style="margin-top:0">Ohne KI liest die App den Text aus PDF-Dateien direkt auf dem Gerät. Fotos und Scans liest sie mit einem eigenen Schlüssel von Anthropic (Claude). Kosten je Beleg rechnet Anthropic mit dir ab (meist unter 1 Cent bis wenige Cent).</p>${SS('KI verwenden','ai',[['1','ja, mit meinem Anthropic-Schlüssel'],['0','nein, nur PDF-Text auf dem Gerät']])}${fld('Anthropic-API-Schlüssel (console.anthropic.com → API Keys)',`<input type="password" data-in="aiKey" value="${esc(s.aiKey||'')}" placeholder="sk-ant-…" autocomplete="off" autocapitalize="off" spellcheck="false">`)}${SC('Ich bin einverstanden, dass Belege und Dokumente zur Auswertung an Anthropic übertragen werden. Für personenbezogene Daten Dritter habe ich die Datenverarbeitungsvereinbarung von Anthropic abgeschlossen (siehe Rechtliches & Info).','aiOk')}<button class="sec sm" data-a="aiTest">Verbindung prüfen</button><p class="note" id="aim" aria-live="polite">Aktuell: ${esc(aiMode())}</p></div>`;
  h+=syncCard();
+ h+=`<div class="card"><b>Datenschutz: Aufbewahrung und Löschung</b><p class="note">Die App meldet Kunden und Subunternehmer, deren Aufbewahrungsfrist abgelaufen ist, und löscht sie auf Wunsch mit Löschprotokoll.</p><button class="sec" data-a="go" data-t="ds">Löschprüfung öffnen</button></div>`;
  h+=`<h2>Speicher</h2><div class="card"><b>Auf dem iPhone (Gerätespeicher)</b><div id="stm"></div><p class="note">Hauptspeicher ist der Speicher dieses Geräts: alle Daten und Belege liegen verschlüsselt auf dem iPhone und funktionieren auch ohne Internet. Zusätzlich gibt es eine verschlüsselte Kopie in deinem privaten App-Speicher, damit iPhone und Rechner gleich sind und nichts verloren geht, wenn das Gerät kaputtgeht.</p><p class="note" id="cls"></p><button class="sec" data-a="cloudNow">Jetzt in die Cloud speichern</button></div>`;
  h+=`<h2>Datensicherung</h2><div class="card"><p class="note"><b>Aufbewahrung:</b> Die App ist kein revisionssicheres Archiv nach GoBD. Rechnungen und Buchungsbelege 8 Jahre, Bücher, Jahresabschlüsse und Bilanzen 10 Jahre aufbewahren (§ 147 AO, § 257 HGB), z. B. jährlich das Belege-Paket und die Berichte an den Steuerberater geben oder ins Firmenarchiv legen. Originalbelege auf Papier nicht wegwerfen, solange der Steuerberater nichts anderes sagt. Die Startseite erinnert ab Januar an das Jahresarchiv.<br><br>Die Sicherung ist verschlüsselt (JSON). Einlesen geht mit dem Passwort oder Wiederherstellungscode, die beim Erstellen galten. Die <b>Komplettsicherung</b> (.zip) enthält zusätzlich alle Belege, Bescheinigungen und Fotos, ebenfalls verschlüsselt. Damit lässt sich die App auf einem neuen Gerät vollständig wiederherstellen.</p><button class="pr" data-a="bkZip">Komplettsicherung mit allen Dateien (.zip)</button><div class="btns" style="margin-top:8px"><button class="sec" data-a="bkDl">Nur Daten (.json)</button><button class="sec" data-a="bkCopy">Als Text kopieren</button></div><button class="sec" style="margin-top:8px" data-a="stInfo">Speicher prüfen und aufräumen</button><p class="note" id="stM" aria-live="polite"></p>${fld('Sicherungsdatei einlesen (.json oder .zip)','<input type="file" data-in="bkFile" accept="application/json,.json,application/zip,.zip">')}<textarea id="bkt" placeholder="Oder den Sicherungstext hier einfügen"></textarea><button class="sec" style="margin-top:10px" data-a="bkLoad">Sicherung einlesen</button><button class="sec" style="margin-top:10px" data-a="reset">Alle Daten zurücksetzen</button></div>`;
  h+='<p class="note">Die App ist ein Planungswerkzeug und ersetzt weder Buchhaltung noch Steuerberatung.</p>';return h};
@@ -1198,12 +1199,66 @@ function kdDocs(c){const m=kdMap(),a=m.get(c.id),b=m.get('n:'+c.name);return {an
 function kdSum(c){return ccGet(S,'ks'+c.id,()=>kdSum0(c))}
 function kdSum0(c){const D=kdDocs(c),inv=D.inv.filter(v=>!v.storno||v.type==='st'),op=D.inv.filter(v=>v.type!=='st'&&!v.storno&&remain(v)>0.005);return {D,ums:r2(inv.reduce((s,v)=>s+(+v.netDue||0),0)),op,offen:r2(op.reduce((s,v)=>s+dueOpen(v),0)),sb:r2(op.reduce((s,v)=>s+sbOpen(v),0)),ueb:op.filter(v=>addDays(v.d,v.days)<today()&&dueOpen(v)>0.005),paid:r2(D.inv.reduce((s,v)=>s+(kdMap().pd[v.id]||0),0))}}
 const CTL={privat:'Privat',gewerbe:'Gewerbe',bau:'§ 13b'};
+
+/* ================= DSGVO: Aufbewahrung und Löschung (Art. 5 Abs. 1 e, Art. 17 DSGVO; § 147 AO, § 257 HGB) ================= */
+const EOY=(d,n)=>d?`${+String(d).slice(0,4)+n}-12-31`:'';
+const dsMax=a=>a.filter(Boolean).sort().pop()||'';
+function dsInact(){return Math.max(1,+(S.set.dsInact||3))}
+function custRet(c){const D=kdDocs(c),t=today(),ids=new Set(D.inv.map(v=>v.id)),R=[],act=[];
+ D.inv.forEach(v=>{act.push(v.d);R.push([EOY(v.d,8),'Rechnung '+v.no+': 8 Jahre (§ 147 AO, § 14b UStG)']);if(v.type!=='ab'&&v.type!=='st'&&!v.storno)R.push([addYears(v.abn||v.d,5),'Gewährleistung 5 Jahre ab Abnahme (§ 634a BGB)'])});
+ S.inc.forEach(x=>{if(ids.has(x.inv)){act.push(x.d);R.push([EOY(x.d,8),'Zahlungseingang: 8 Jahre'])}});
+ D.ang.forEach(a=>{act.push(a.d);const ok=a.status==='angenommen'||S.inv.some(v=>v.angId===a.id);R.push(ok?[EOY(a.d,6),'Angebot '+a.no+' mit Auftrag: 6 Jahre (§ 257 HGB)']:[EOY(a.d,3),'Angebot '+a.no+' ohne Auftrag: 3 Jahre (Verjährung § 195 BGB)'])});
+ if(!c.at)c.at=t;act.push(c.at);R.push([EOY(dsMax(act),3),'Letzter Kontakt: 3 Jahre (Verjährung § 195 BGB)']);
+ const last=dsMax(act),top=R.slice().sort((a,b)=>a[0]<b[0]?1:-1)[0],until=top[0],open=D.inv.some(v=>v.type!=='st'&&!v.storno&&remain(v)>0.005);
+ const st=open?'offen':until<t?'faellig':last<addYears(t,-dsInact())?'inaktiv':'aktiv';return {k:'kd',o:c,name:c.name||'(ohne Namen)',ref:c.no||'',last,until,why:top[1],st,n:D.ang.length+D.inv.length,open}}
+function subRet(x){const t=today(),E=S.exp.filter(e=>e.sub===x.id),R=[],act=[];
+ E.forEach(e=>{act.push(e.d);R.push([EOY(e.d,8),'Rechnung/Beleg vom '+dt(e.d)+': 8 Jahre (§ 147 AO)'])});
+ const cy=E.length?6:3,cw=E.length?'Nachweis zu bezahlten Bauleistungen: 6 Jahre (§ 147 AO, § 48b EStG)':'Nachweis ohne bezahlte Leistung: 3 Jahre';
+ Object.keys(x.files||{}).forEach(n=>(x.files[n]||[]).forEach(f=>{const d=f.at||(x.iss||{})[n]||x.at;if(d){act.push(d);R.push([EOY(dsMax([d,(x.docs||{})[n]]),cy),cw])}}));
+ (x.arch||[]).forEach(e=>{act.push(e.at);R.push([EOY(dsMax([e.at,e.until]),cy),cw])});
+ if(!x.at)x.at=t;act.push(x.at);if(x.offAt)act.push(x.offAt);R.push([EOY(dsMax(act),3),'Letzter Kontakt: 3 Jahre (Verjährung § 195 BGB)']);
+ const last=dsMax(act),top=R.slice().sort((a,b)=>a[0]<b[0]?1:-1)[0],until=top[0];
+ const st=until<t?'faellig':(x.off||last<addYears(t,-dsInact()))?'inaktiv':'aktiv';return {k:'sub',o:x,name:x.n||'(ohne Namen)',ref:'',last,until,why:top[1],st,n:E.length}}
+function dsAll(){return S.cust.map(custRet).concat(S.subs.map(subRet))}
+function dsHint(){if(!S.cust.length&&!S.subs.length)return '';const L=dsAll(),f=L.filter(x=>x.st==='faellig'),ni=L.filter(x=>x.st==='inaktiv'&&!(S.set.dsSeen||[]).includes(x.o.id));
+ if(f.length)return warn(`<b>Datenschutz – Löschung fällig:</b> Bei ${f.length} ${f.length===1?'Kunde/Subunternehmer ist':'Kunden/Subunternehmern ist'} die gesetzliche Aufbewahrungsfrist abgelaufen. Die Daten müssen jetzt gelöscht werden (Art. 17 DSGVO).<div class="acts"><button class="pr sm" data-a="go" data-t="ds">Ansehen und löschen</button></div>`);
+ if(ni.length)return info(`<b>Datenschutz:</b> ${ni.length} ${ni.length===1?'Kunde/Subunternehmer hat':'Kunden/Subunternehmer haben'} seit über ${dsInact()} Jahren keinen Vorgang. Die Daten werden nur noch für die Aufbewahrungspflicht gespeichert und später zur Löschung gemeldet.<div class="acts"><button class="sec sm" data-a="go" data-t="ds">Ansehen</button><button class="sec sm" data-a="dsSeen">Gesehen</button></div>`);return ''}
+A.dsSeen=()=>{S.set.dsSeen=dsAll().filter(x=>x.st==='inaktiv').map(x=>x.o.id);save();redraw()};
+function dsKillCust(c){const D=kdDocs(c),ids=new Set(D.inv.map(v=>v.id)),aid=new Set(D.ang.map(a=>a.id)),nm=c.name||'';
+ D.inv.concat(D.ang).forEach(o=>(o.fl||[]).forEach(attDel));
+ S.inc.forEach(x=>{if(ids.has(x.inv)){const v=D.inv.find(v=>v.id===x.inv);x.n='Zahlung '+(v?v.no:'')+' (Kundendaten gelöscht)';x.inv=''}});
+ if(nm.length>2)S.mv.forEach(m=>{if(m.n&&m.n.includes(nm))m.n=m.n.split(nm).join('[gelöscht]')});
+ S.inv=S.inv.filter(v=>!ids.has(v.id));S.ang=S.ang.filter(a=>!aid.has(a.id));S.cust=S.cust.filter(x=>x!==c);return D.inv.length+D.ang.length}
+function dsKillSub(x){const nm=x.n||'';let n=0;Object.values(x.files||{}).forEach(L=>L.forEach(f=>{attDel(f);n++}));(x.arch||[]).forEach(e=>e.files.forEach(f=>{attDel(f);n++}));
+ S.exp.forEach(e=>{if(e.sub===x.id){(e.fl||[]).forEach(attDel);e.fl=[];e.sub='';if(nm.length>2){e.n=String(e.n||'').split(nm).join('[gelöscht]');e.sn=String(e.sn||'').split(nm).join('[gelöscht]')}}});
+ if(nm.length>2)S.mv.forEach(m=>{if(m.n&&m.n.includes(nm))m.n=m.n.split(nm).join('[gelöscht]')});
+ S.subs=S.subs.filter(s=>s!==x);return n}
+function dsLog(r,n){(S.set.dslog=S.set.dslog||[]).unshift({d:today(),k:r.k==='kd'?'Kunde':'Subunternehmer',ref:r.ref||('S-'+String(r.o.id).slice(-6)),n,why:'Aufbewahrungsfrist bis '+dt(r.until)+' abgelaufen'});S.set.dslog=S.set.dslog.slice(0,500)}
+async function dsDel(L){if(!L.length)return;if(!await ask(`${L.length===1?'„'+esc(L[0].name)+'“':L.length+' Einträge'} jetzt endgültig löschen? Gelöscht werden die Stammdaten, alle Angebote, Rechnungen, Bescheinigungen und Dateien dazu. Beträge in alten Jahren bleiben ohne Namen erhalten. Das lässt sich nicht rückgängig machen.`,'Endgültig löschen','or'))return;
+ L.forEach(r=>{const n=r.k==='kd'?dsKillCust(r.o):dsKillSub(r.o);dsLog(r,n)});KDI=null;save();redraw();toast('Gelöscht und im Löschprotokoll vermerkt')}
+A.dsDel=el=>{const r=dsAll().find(x=>x.o.id===el.dataset.i&&x.st==='faellig');if(r)dsDel([r])};
+A.dsDelAll=()=>dsDel(dsAll().filter(x=>x.st==='faellig'));
+A.dsReq=async el=>{const r=dsAll().find(x=>x.o.id===el.dataset.i);if(!r)return;
+ if(r.st==='faellig'){dsDel([r]);return}
+ modal(`<p style="margin-top:0"><b>Löschwunsch von „${esc(r.name)}“</b></p><p>Die Daten dürfen noch nicht gelöscht werden: <b>${esc(r.why)}</b> – Aufbewahrung bis <b>${dt(r.until)}</b> (Art. 17 Abs. 3 lit. b DSGVO). Bis dahin sind sie gesperrt und werden nur noch für diesen Zweck gespeichert (Art. 18 DSGVO).</p><p class="note">Teile das der Person innerhalb eines Monats mit (Art. 12 Abs. 3 DSGVO). Die App meldet die Löschung automatisch, sobald die Frist abgelaufen ist.</p>`,[{l:'Verstanden',v:1,c:'pr'}]);
+ r.o.lock18=today();save();redraw()};
+IN.dsInact=el=>{S.set.dsInact=Math.max(1,Math.min(10,+el.value||3));save();redraw()};
+const DSL={faellig:['Löschung fällig','r'],inaktiv:['inaktiv – nur Aufbewahrung','o'],offen:['offene Forderung','o'],aktiv:['aktiv','g']};
+function dsRow(r){const b=DSL[r.st];return `<div class="bk"><span><b>${esc(r.name)}</b>${r.ref?' <small>'+esc(r.ref)+'</small>':''}<br><small>${r.k==='kd'?'Kunde':'Subunternehmer'} · letzter Vorgang ${r.last?dt(r.last):'–'} · ${r.n} ${r.k==='kd'?'Dokument(e)':'Beleg(e)'}${r.o.lock18?' · gesperrt seit '+dt(r.o.lock18):''}</small><br><small>Aufbewahren bis <b>${dt(r.until)}</b> – ${esc(r.why)}</small></span><span style="text-align:right"><span class="tag ${b[1]}">${b[0]}</span><br>${r.st==='faellig'?`<button class="pr sm" style="margin-top:6px" data-a="dsDel" data-i="${r.o.id}">Löschen</button>`:`<button class="sec sm" style="margin-top:6px" data-a="dsReq" data-i="${r.o.id}">Löschwunsch</button>`}</span></div>`}
+VIEWS.ds=()=>{const L=dsAll().sort((a,b)=>a.until<b.until?-1:1),f=L.filter(x=>x.st==='faellig'),i=L.filter(x=>x.st==='inaktiv'),a=L.filter(x=>x.st==='aktiv'||x.st==='offen'),lg=S.set.dslog||[];
+ return `<h1>Datenschutz: Aufbewahrung und Löschung</h1><div class="btns"><button class="sec" data-a="go" data-t="set">‹ Einstellungen</button></div>
+<p class="note">Die App prüft bei jedem Start alle Kunden und Subunternehmer. Personenbezogene Daten werden gelöscht, sobald keine Aufbewahrungspflicht mehr besteht (Art. 17 DSGVO). Bis dahin sind sie nur für diesen Zweck gespeichert.</p>
+<h2>Löschung fällig (${f.length})</h2>${f.length?card(f.map(dsRow).join('')+`<div class="acts"><button class="pr" data-a="dsDelAll">Alle ${f.length} jetzt löschen</button></div>`):'<p class="note">Zurzeit muss nichts gelöscht werden.</p>'}
+<h2>Inaktiv – nur noch Aufbewahrung (${i.length})</h2>${i.length?card(i.map(dsRow).join('')):`<p class="note">Niemand ist seit über ${dsInact()} Jahren ohne Vorgang.</p>`}
+<details class="card"><summary><b>Aktiv (${a.length})</b></summary>${a.map(dsRow).join('')||'<p class="note">–</p>'}</details>
+<details class="card"><summary><b>Fristen, nach denen die App rechnet</b></summary><table class="tbl"><tr><td>Rechnungen, Zahlungen, Belege</td><td>8 Jahre ab Ende des Kalenderjahres (§ 147 AO, § 257 HGB, § 14b UStG)</td></tr><tr><td>Angebote mit Auftrag, Geschäftsbriefe</td><td>6 Jahre ab Ende des Kalenderjahres (§ 257 HGB)</td></tr><tr><td>Gewährleistung Bauleistung</td><td>5 Jahre ab Abnahme (§ 634a BGB)</td></tr><tr><td>Bescheinigungen der Subunternehmer</td><td>6 Jahre, wenn Leistungen bezahlt wurden, sonst 3 Jahre</td></tr><tr><td>Angebote ohne Auftrag, Kontakte ohne Vorgang</td><td>3 Jahre ab Ende des Kalenderjahres (Verjährung § 195 BGB)</td></tr><tr><td>Offene Forderungen</td><td>keine Löschung, solange etwas offen ist</td></tr></table><label>Als „inaktiv“ melden nach <select data-in="dsInact">${[1,2,3,4,5].map(n=>`<option value="${n}"${n===dsInact()?' selected':''}>${n} Jahr${n>1?'en':''}</option>`).join('')}</select> ohne Vorgang</label><p class="note">Ältere Komplettsicherungen, Belege-Pakete und PDFs, die du außerhalb der App gespeichert hast, enthalten die Daten weiterhin – lösche sie dort ebenfalls. Mit Abgleich wird die Löschung auf das zweite Gerät übertragen. Dies ist eine Hilfe, keine Rechtsberatung; Sonderfälle (z. B. laufender Rechtsstreit, Betriebsprüfung) verlängern die Aufbewahrung.</p></details>
+<details class="card"><summary><b>Löschprotokoll (${lg.length})</b></summary>${lg.length?`<table class="tbl"><tr><th>Datum</th><th>Art</th><th>Kennung</th><th>Dokumente</th><th>Grund</th></tr>${lg.map(x=>`<tr><td>${dt(x.d)}</td><td>${esc(x.k)}</td><td>${esc(x.ref)}</td><td>${x.n}</td><td>${esc(x.why)}</td></tr>`).join('')}</table>`:'<p class="note">Noch nichts gelöscht.</p>'}<p class="note">Das Protokoll enthält keine Namen, nur die Kennung – als Nachweis der Löschung (Art. 5 Abs. 2 DSGVO).</p></details>`};
 VIEWS.kd=()=>{const c=KDI&&byId(S.cust,KDI);if(c)return kdDetail(c);
  const L=S.cust.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name)));
  return `<h1>Kunden</h1><div class="btns"><button class="pr" data-a="kdNew">+ Neuer Kunde</button><button class="sec" data-a="go" data-t="home">‹ Start</button></div><input data-in="kdQ" id="kdq" placeholder="Suchen: Name, Ort, Straße, Kundennummer, Ansprechpartner" value="${esc(KDQ)}"><div id="kdl">${L.map(c=>{const s=kdSum(c);return `<button class="ci kdr" data-a="kdOpen" data-i="${c.id}" data-q="${esc([c.name,c.city,c.street,c.no,c.contact,c.phone,c.mail,c.ustid,CTL[c.type]].join(' ').toLowerCase())}"><span>${esc(c.name||'(ohne Namen)')}<small>${esc(c.no||'')} · ${esc(c.city||'')} · ${CTL[c.type]||''}${c.contact?' · '+esc(c.contact):''}</small></span><span class="pr">${eur(s.ums)}<small>${s.offen>0.005?`<span class="${s.ueb.length?'r':'o'}">offen ${eur(s.offen)}</span>`:'nichts offen'}</small></span></button>`}).join('')||'<p class="note">Noch keine Kunden. Sie entstehen beim ersten Angebot oder bei der ersten Rechnung, oder hier mit „Neuer Kunde“.</p>'}</div><p class="note">Umsatz = berechnete Leistungen netto aller Jahre (Schlussrechnungen ohne doppelt gezählte Abschläge).</p>`};
 function kdDetail(c){const s=kdSum(c),a=`data-in="cust" data-i="${c.id}"`,ys={};s.D.inv.forEach(v=>{const y=v.d.slice(0,4);ys[y]=r2((ys[y]||0)+(+v.netDue||0))});
  const docRow=(o,isA)=>`<div class="bk"><span><b>${esc(o.no)}</b> ${dt(o.d)}${o.bv?' · '+esc(o.bv):''}<br><small>${esc(docKind(o))} · ${isA?esc(o.status||''):esc(invStatus(o)[0])}</small></span><span style="text-align:right">${eur(isA?o.gross:o.grossDue)}${!isA&&remain(o)>0.005&&o.type!=='st'&&!o.storno?`<br><small class="o">offen ${eur(remain(o))}</small>`:''}<br><button class="sec sm" style="margin-top:4px" data-a="pdf" data-k="${o.kind}" data-i="${o.id}" title="${esc(docFile(o))}">Ansehen</button></span></div>`;
- return `<div class="hb"><button class="sec sm" data-a="kdBack">‹ Kunden</button><span><button class="sec sm" data-a="kdNewDoc" data-k="ang">+ Angebot</button> <button class="sec sm" data-a="kdNewDoc" data-k="inv">+ Rechnung</button></span></div><h1>${esc(c.name||'Neuer Kunde')}</h1><p class="note">Kundennummer ${esc(c.no||'')}</p>`
+ return `<div class="hb"><button class="sec sm" data-a="kdBack">‹ Kunden</button><span><button class="sec sm" data-a="kdNewDoc" data-k="ang">+ Angebot</button> <button class="sec sm" data-a="kdNewDoc" data-k="inv">+ Rechnung</button></span></div><h1>${esc(c.name||'Neuer Kunde')}</h1><p class="note">Kundennummer ${esc(c.no||'')}</p>`+(r=>`<p class="note">Datenschutz: ${DSL[r.st][0]} · aufbewahren bis ${dt(r.until)} (${esc(r.why)}) <button class="sec sm" data-a="dsReq" data-i="${c.id}">Löschwunsch</button></p>`)(custRet(c))
  +card(row('Umsatz netto (alle Jahre)',eur(s.ums))+Object.keys(ys).sort().reverse().map(y=>row('Umsatz netto '+y,eur(ys[y]))).join('')+row('Zahlungen erhalten',eur(s.paid),'g')+row(`Offen fällig brutto (${s.op.length})`,eur(s.offen),s.ueb.length?'r':'o')+(s.sb?row('Sicherheitseinbehalte',eur(s.sb)):'')+row('Angebote',String(s.D.ang.length))+row('Rechnungen',String(s.D.inv.length)))
  +(s.ueb.length?warn('Überfällig: '+s.ueb.map(v=>esc(v.no)+' ('+eur(dueOpen(v))+', fällig seit '+dt(addDays(v.d,v.days))+')').join(', ')+'. Mahnen unter Rechnung.'):'')
  +`<h2>Stammdaten</h2><div class="card">${fld('Name / Firma',`<input ${a} data-k="name" value="${esc(c.name)}">`)}${fld('Straße und Hausnummer',`<input ${a} data-k="street" value="${esc(c.street)}">`)}${fld('PLZ und Ort',`<input ${a} data-k="city" value="${esc(c.city)}">`)}${fld('Kundenart',`<select ${a} data-k="type">${opts(CTYPES,c.type)}</select>`)}<div class="g2">${fld('USt-IdNr.',`<input ${a} data-k="ustid" value="${esc(c.ustid)}">`)}${fld('E-Mail (Rechnungen)',`<input ${a} data-k="mail" type="email" value="${esc(c.mail)}">`)}</div><div class="g2">${fld('Ansprechpartner',`<input ${a} data-k="contact" value="${esc(c.contact)}">`)}${fld('Telefon',`<input ${a} data-k="phone" type="tel" value="${esc(c.phone)}">`)}</div>${fld('Notizen (z. B. Zahlungsverhalten, Bauleiter, Zufahrt)',`<textarea ${a} data-k="note">${esc(c.note)}</textarea>`)}<p class="note">Änderungen gelten für neue Angebote und Rechnungen. Bereits erstellte Dokumente bleiben unverändert.</p>${c.phone?`<a class="lk" href="tel:${esc(String(c.phone).replace(/[^\d+]/g,''))}">Anrufen</a> `:''}${c.mail?`<a class="lk" href="mailto:${esc(c.mail)}">E-Mail schreiben</a>`:''}</div>`
@@ -1817,7 +1872,76 @@ const DICT=[
 ['§ 13b (Steuerschuldnerschaft des Leistungsempfängers)','§ 13b (poreski dužnik je primalac usluge)'],
 ['Lesbare Ansicht der E-Rechnung. Rechtlich maßgeblich und zu archivieren ist die XML-Datei; sie bleibt unverändert gespeichert.','Čitljiv prikaz e-fakture. Pravno merodavna je XML datoteka, koja se čuva nepromenjena.'],
 ['USt-IdNr./St-Nr.:','PDV broj/poreski broj:'],
-['Prüfliste','Lista za proveru']
+['Prüfliste','Lista za proveru'],
+['Datenschutz: Aufbewahrung und Löschung','Zaštita podataka: čuvanje i brisanje'],
+['Die App prüft bei jedem Start alle Kunden und Subunternehmer. Personenbezogene Daten werden gelöscht, sobald keine Aufbewahrungspflicht mehr besteht (Art. 17 DSGVO). Bis dahin sind sie nur für diesen Zweck gespeichert.','Aplikacija pri svakom pokretanju proverava sve kupce i podizvođače. Lični podaci se brišu čim više ne postoji obaveza čuvanja (čl. 17 GDPR). Do tada se čuvaju samo u tu svrhu.'],
+['Löschung fällig','Brisanje dospelo'],
+['Zurzeit muss nichts gelöscht werden.','Trenutno ništa ne mora da se briše.'],
+['Inaktiv – nur noch Aufbewahrung','Neaktivno – samo još čuvanje'],
+['inaktiv – nur Aufbewahrung','neaktivno – samo čuvanje'],
+['Niemand ist seit über','Niko nije duže od'],
+['Jahren ohne Vorgang.','godina bez promene.'],
+['offene Forderung','otvoreno potraživanje'],
+['letzter Vorgang','poslednja promena'],
+['Dokument(e)','dokument(a)'],
+['Beleg(e)','priznanica'],
+['gesperrt seit','blokirano od'],
+['Aufbewahren bis','Čuvati do'],
+['aufbewahren bis','čuvati do'],
+['Löschwunsch','Zahtev za brisanje'],
+['Fristen, nach denen die App rechnet','Rokovi po kojima aplikacija računa'],
+['Rechnungen, Zahlungen, Belege','Fakture, uplate, priznanice'],
+['8 Jahre ab Ende des Kalenderjahres','8 godina od kraja kalendarske godine'],
+['6 Jahre ab Ende des Kalenderjahres','6 godina od kraja kalendarske godine'],
+['3 Jahre ab Ende des Kalenderjahres','3 godine od kraja kalendarske godine'],
+['Angebote mit Auftrag, Geschäftsbriefe','Ponude sa nalogom, poslovna pisma'],
+['Gewährleistung Bauleistung','Garancija za građevinske radove'],
+['5 Jahre ab Abnahme','5 godina od prijema radova'],
+['Bescheinigungen der Subunternehmer','Potvrde podizvođača'],
+['6 Jahre, wenn Leistungen bezahlt wurden, sonst 3 Jahre','6 godina ako su usluge plaćene, inače 3 godine'],
+['Angebote ohne Auftrag, Kontakte ohne Vorgang','Ponude bez naloga, kontakti bez promene'],
+['keine Löschung, solange etwas offen ist','nema brisanja dok je nešto otvoreno'],
+['Als „inaktiv“ melden nach','Prijavi kao „neaktivno“ posle'],
+['ohne Vorgang','bez promene'],
+['Ältere Komplettsicherungen, Belege-Pakete und PDFs, die du außerhalb der App gespeichert hast, enthalten die Daten weiterhin – lösche sie dort ebenfalls. Mit Abgleich wird die Löschung auf das zweite Gerät übertragen. Dies ist eine Hilfe, keine Rechtsberatung; Sonderfälle (z. B. laufender Rechtsstreit, Betriebsprüfung) verlängern die Aufbewahrung.','Starije kompletne kopije, paketi priznanica i PDF-ovi sačuvani van aplikacije i dalje sadrže podatke – obriši ih i tamo. Sa usklađivanjem se brisanje prenosi na drugi uređaj. Ovo je pomoć, a ne pravni savet; posebni slučajevi (npr. sudski spor, poreska kontrola) produžavaju čuvanje.'],
+['Löschprotokoll','Zapisnik brisanja'],
+['Noch nichts gelöscht.','Još ništa nije obrisano.'],
+['Kennung','Oznaka'],
+['Grund','Razlog'],
+['Dokumente','Dokumenti'],
+['Das Protokoll enthält keine Namen, nur die Kennung – als Nachweis der Löschung (Art. 5 Abs. 2 DSGVO).','Zapisnik ne sadrži imena, samo oznaku – kao dokaz brisanja (čl. 5 st. 2 GDPR).'],
+['Aufbewahrungsfrist bis','Rok čuvanja do'],
+['Datenschutz – Löschung fällig:','Zaštita podataka – brisanje dospelo:'],
+['Ansehen und löschen','Pogledaj i obriši'],
+['die gesetzliche Aufbewahrungsfrist abgelaufen. Die Daten müssen jetzt gelöscht werden (Art. 17 DSGVO).','istekao zakonski rok čuvanja. Podaci sada moraju da se obrišu (čl. 17 GDPR).'],
+['seit über','duže od'],
+['Jahren keinen Vorgang. Die Daten werden nur noch für die Aufbewahrungspflicht gespeichert und später zur Löschung gemeldet.','godina bez promene. Podaci se čuvaju samo zbog obaveze čuvanja i kasnije će biti prijavljeni za brisanje.'],
+['Gesehen','Viđeno'],
+['Löschprüfung öffnen','Otvori proveru brisanja'],
+['Die App meldet Kunden und Subunternehmer, deren Aufbewahrungsfrist abgelaufen ist, und löscht sie auf Wunsch mit Löschprotokoll.','Aplikacija prijavljuje kupce i podizvođače kojima je istekao rok čuvanja i na zahtev ih briše uz zapisnik brisanja.'],
+['Datenschutz:','Zaštita podataka:'],
+['Verstanden','Razumem'],
+['Die Daten dürfen noch nicht gelöscht werden:','Podaci još ne smeju da se obrišu:'],
+['Bis dahin sind sie gesperrt und werden nur noch für diesen Zweck gespeichert (Art. 18 DSGVO).','Do tada su blokirani i čuvaju se samo u tu svrhu (čl. 18 GDPR).'],
+['Teile das der Person innerhalb eines Monats mit (Art. 12 Abs. 3 DSGVO). Die App meldet die Löschung automatisch, sobald die Frist abgelaufen ist.','Obavesti osobu u roku od mesec dana (čl. 12 st. 3 GDPR). Aplikacija automatski prijavljuje brisanje čim rok istekne.'],
+['Gelöscht und im Löschprotokoll vermerkt','Obrisano i upisano u zapisnik brisanja'],
+['Kunden/Subunternehmern ist','kupaca/podizvođača je'],
+['Kunde/Subunternehmer ist','kupca/podizvođača je'],
+['Kunden/Subunternehmer haben','kupaca/podizvođača ima'],
+['Kunde/Subunternehmer hat','kupac/podizvođač ima'],
+['Rechnung/Beleg vom','Faktura/priznanica od'],
+['Zahlungseingang: 8 Jahre','Uplata: 8 godina'],
+['Letzter Kontakt: 3 Jahre (Verjährung § 195 BGB)','Poslednji kontakt: 3 godine (zastarelost § 195 BGB)'],
+['Gewährleistung 5 Jahre ab Abnahme (§ 634a BGB)','Garancija 5 godina od prijema (§ 634a BGB)'],
+['Nachweis zu bezahlten Bauleistungen: 6 Jahre (§ 147 AO, § 48b EStG)','Dokaz za plaćene građevinske usluge: 6 godina (§ 147 AO, § 48b EStG)'],
+['Nachweis ohne bezahlte Leistung: 3 Jahre','Dokaz bez plaćene usluge: 3 godine'],
+['mit Auftrag: 6 Jahre (§ 257 HGB)','sa nalogom: 6 godina (§ 257 HGB)'],
+['ohne Auftrag: 3 Jahre (Verjährung § 195 BGB)','bez naloga: 3 godine (zastarelost § 195 BGB)'],
+[': 8 Jahre (§ 147 AO, § 14b UStG)',': 8 godina (§ 147 AO, § 14b UStG)'],
+[': 8 Jahre (§ 147 AO)',': 8 godina (§ 147 AO)'],
+['Kundendaten gelöscht','podaci kupca obrisani'],
+['jetzt löschen','obriši sada'],
+['Jahren','godina']
 ];
 
 const LANG={cur:'de',re:null,map:new Map(),obs:null,busy:false};
@@ -2059,7 +2183,7 @@ function legalHtml(k){const V=VENDOR,addr=[V.name,V.street,V.city].map(esc).join
 <p><b>Verantwortlicher</b> für die Daten, die du in der App verarbeitest (z. B. Kunden- und Lieferantendaten), ist dein Unternehmen. Anbieter der App: ${addr}, ${esc(V.mail)}.</p>
 <p><b>Optionale Dienste – nur wenn du sie selbst einschaltest:</b></p><ul><li><b>Abgleich über Google Drive:</b> Die App überträgt die Daten mit deinem Abgleich-Passwort verschlüsselt in den versteckten App-Ordner deines Google-Kontos (Google Ireland Ltd., Gordon House, Barrow Street, Dublin 4, Irland). Google kann die verschlüsselten Dateien nicht lesen, erhält aber technische Daten wie IP-Adresse und Zeitpunkt. Eine Übermittlung in die USA ist möglich; Google ist nach dem EU-US Data Privacy Framework zertifiziert. Rechtsgrundlage: Art. 6 Abs. 1 lit. b und f DSGVO. Widerruf: Abgleich ausschalten und unter myaccount.google.com den Zugriff entfernen.</li>
 <li><b>KI-Belegerkennung:</b> Wenn du einen eigenen Schlüssel von Anthropic einträgst (oder die App in Claude nutzt), werden Inhalt bzw. Bild des jeweiligen Belegs zur Auswertung an Anthropic übertragen (Anthropic PBC, USA, bzw. die in deinem Vertrag genannte Gesellschaft). Belege können personenbezogene Daten Dritter enthalten; schließe dafür die Datenverarbeitungsvereinbarung (DPA) von Anthropic ab und prüfe die Aufbewahrungsfristen dort. Ohne Schlüssel liest die App nur den Text aus PDF-Dateien, ausschließlich auf dem Gerät.</li>
-</ul><p><b>Keine Inhalte von Drittservern:</b> Alle Programmteile (auch die PDF-Programme jsPDF und PDF.js) sind im App-Paket enthalten. Die App lädt keine Schriften, Skripte oder Bilder von fremden Servern, setzt keine Cookies und nutzt keine Analyse- oder Werbedienste.</p>
+</ul><p><b>Speicherdauer und Löschung:</b> Die Daten deiner Kunden und Subunternehmer verarbeitest du als Verantwortlicher. Die App prüft bei jedem Start die gesetzlichen Aufbewahrungsfristen (Rechnungen und Belege 8 Jahre, Angebote mit Auftrag und Geschäftsbriefe 6 Jahre, jeweils ab Ende des Kalenderjahres; Gewährleistung 5 Jahre; Kontakte ohne Vorgang 3 Jahre), meldet abgelaufene Fristen und löscht die Daten auf deine Bestätigung mit Löschprotokoll (Einstellungen → Datenschutz: Aufbewahrung und Löschung).</p><p><b>Keine Inhalte von Drittservern:</b> Alle Programmteile (auch die PDF-Programme jsPDF und PDF.js) sind im App-Paket enthalten. Die App lädt keine Schriften, Skripte oder Bilder von fremden Servern, setzt keine Cookies und nutzt keine Analyse- oder Werbedienste.</p>
 <p><b>Speicher im Gerät:</b> Die App speichert deine verschlüsselten Daten, Einstellungen und – für den Offline-Betrieb – ihre eigenen Programmdateien im Speicher deines Browsers bzw. Geräts (IndexedDB, localStorage, Cache). Das ist für die von dir gewünschte Funktion unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG); es werden dabei keine Daten an den Anbieter übertragen.</p>
 <p><b>Bereitstellung der Web-App (GitHub Pages):</b> Die Web-Version wird über GitHub Pages bereitgestellt (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf der Seite und beim Laden von Updates erhält GitHub technisch notwendige Daten wie IP-Adresse, Zeitpunkt, aufgerufene Datei und Browserkennung und speichert die IP-Adresse aus Sicherheitsgründen. Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren Bereitstellung (Art. 6 Abs. 1 lit. f DSGVO). Die Daten werden in den USA verarbeitet; GitHub, Inc. ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Deine eingegebenen Daten erhält GitHub nicht. Bei der App aus dem App Store oder Google Play gelten für Download und Kauf die Datenschutzhinweise von Apple bzw. Google.</p>
 <p><b>Deine Rechte:</b> Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie Beschwerde bei einer Datenschutz-Aufsichtsbehörde. Da der Anbieter keine Daten von dir speichert, wendest du dich für Daten bei Google, Anthropic oder GitHub an diese Anbieter. Kontakt zum Anbieter: siehe oben.</p>

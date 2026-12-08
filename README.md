@@ -1,6 +1,6 @@
 # Trockenbau Geldverteiler – eigenständige Version (Web, Android, iOS)
 
-Version 2.1.0 · © 2026 Miroslav Bojanic · alle Rechte vorbehalten
+Version 2.2.0 · © 2026 Miroslav Bojanic · alle Rechte vorbehalten
 
 Alle Dateien liegen **in einer Ebene ohne Unterordner**. So lassen sie sich am iPhone in einem Rutsch markieren und auf GitHub hochladen. Die Ordner, die Android und iOS brauchen, legt GitHub beim Bauen selbst an.
 
@@ -46,7 +46,7 @@ Kostenloses GitHub Pages gibt es nur für **öffentliche** Repositories. Die Dat
 
 ## 5. Updates
 
-Neue `index.html` hochladen (alte ersetzen) **und** in `sw.js` die Zeile `const VERSION='tbgv-2.1.0';` hochzählen (z. B. `tbgv-2.1.1`). Ohne neue VERSION behalten die Geräte die alte Fassung. Die Daten bleiben erhalten.
+Neue `index.html` hochladen (alte ersetzen) **und** in `sw.js` die Zeile `const VERSION='tbgv-2.2.0';` hochzählen (z. B. `tbgv-2.2.1`). Ohne neue VERSION behalten die Geräte die alte Fassung. Die Daten bleiben erhalten.
 
 ## 6. Android- und iOS-App bauen
 
