@@ -68,7 +68,7 @@ th,td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--line);white
 .doc .top{display:flex;justify-content:space-between;gap:10px}.doc .top b{white-space:nowrap}.doc .top>span:first-child{flex:1 1 0;overflow-wrap:anywhere}.doc .top>span:last-child{flex:0 1 auto;max-width:50%}.doc .badge{white-space:normal;text-align:center}
 .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:2px 9px;background:var(--abg);color:var(--acc)}
 .badge.ok{background:var(--gbg);color:var(--green)}.badge.bad{background:var(--rbg);color:var(--red)}.badge.wait{background:var(--obg);color:var(--orange)}.badge.off{background:var(--line);color:var(--mut)}
-.tag{font-size:11px;font-weight:700;color:var(--acc);background:var(--abg);border-radius:8px;padding:1px 6px}.tag.r{color:var(--red);background:var(--rbg)}.tag.o{color:var(--orange);background:var(--obg)}.tag.g{color:var(--green);background:var(--gbg)}table.tbl td,table.tbl th{text-align:left;white-space:normal;vertical-align:top;font-size:13px;padding:6px 4px;border-bottom:1px solid var(--line)}
+.tag{font-size:11px;font-weight:700;color:var(--acc);background:var(--abg);border-radius:8px;padding:1px 6px}.syck{padding-left:20px;margin:6px 0 10px}.syck li{margin:0 0 8px}.syck li.ok::marker{content:'✓ ';color:var(--green)}.syck li.no::marker{color:var(--orange)}.syck small{color:var(--mut)}.tag.r{color:var(--red);background:var(--rbg)}.tag.o{color:var(--orange);background:var(--obg)}.tag.g{color:var(--green);background:var(--gbg)}table.tbl td,table.tbl th{text-align:left;white-space:normal;vertical-align:top;font-size:13px;padding:6px 4px;border-bottom:1px solid var(--line)}
 .ln{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
 .lnh{display:flex;justify-content:space-between;align-items:center;gap:6px}.lnh span{display:flex;gap:4px}
 .g3{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,1fr);gap:8px}
@@ -235,9 +235,9 @@ const MST=['Zahlungserinnerung','1. Mahnung','2. Mahnung','Letzte Mahnung'];
 const TITLE={an:'Angebot',re:'Rechnung',ab:'Abschlagsrechnung',sr:'Schlussrechnung',st:'Stornorechnung'};
 const POTS=[['v','Umsatzsteuer'],['k','Körperschaftsteuer + Soli'],['g','Gewerbesteuer'],['b','Bauabzugsteuer']];
 const CO_F=[['name','Firmenname mit Rechtsform','z. B. Muster Trockenbau GmbH'],['street','Straße und Hausnummer',''],['city','PLZ und Ort','z. B. 63065 Offenbach am Main'],['seat','Sitz der Gesellschaft','z. B. Offenbach am Main'],['court','Registergericht','z. B. Amtsgericht Offenbach'],['hrb','Handelsregisternummer','z. B. HRB 12345'],['gf','Geschäftsführer (alle, Vor- und Nachname)',''],['stnr','Steuernummer',''],['ustid','USt-IdNr.','DE…'],['phone','Telefon',''],['mail','E-Mail (auch Absender der E-Rechnung)',''],['web','Website (erscheint auf Angeboten, Rechnungen und Mahnungen)','z. B. www.muster-trockenbau.de'],['bank','Bank',''],['iban','IBAN',''],['bic','BIC','']];
-const D=()=>({v:1,setup:0,ts:0,set:{co:{name:'',street:'',city:'',seat:'',court:'',hrb:'',gf:'',stnr:'',ustid:'',phone:'',mail:'',web:'',bank:'',iban:'',bic:''},vm:'soll',eb:'inv',uva:'m',dfv:0,vu:'',heb:'',mz:'3,5',soli:'5,5',bw:'70',gwg:'800',py:{},bal0:'',r0:{v:'',k:'',g:''},sy:String(new Date().getFullYear()),ecv:2,ai:1,res:'0',fx:FX(),fxv:2,tv:3,sk:'2',skDays:'7',skOn:1,nl:[{id:'n1',ab:'',pc:''}],zpAuto:1,zp:ZP(),bog1:'',bog2:'',bogTop:'90',bogTop2:'30',bogBot:'30',bogHead:1,bogFoot:1,bogAng:0,sbDef:'0',sbY:'5',lockMin:'5',awayMin:'1',bz:'1,52',mFrist:'10',ndocs:NDOCS.slice(),stdK:'38',dv:{ber:'',man:'',skr:'03',len:'4',wj:'01'},acc:{},lastBk:0,bl:'',days:'14',angDays:'30',resName:'Rücklagenkonto',logo:'',logoW:0,logoH:0,ecat:ECAT0.slice()},cat:CAT(),txt:TXT(),cust:[],ang:[],inv:[],inc:[],exp:[],tr:[],pay:[],mv:[],skip:[],subs:[],tz:[],bh:[],bt:[],pend:[],bvs:[]});
-const KEYS=['set','cat','txt','cust','ang','inv','inc','exp','tr','pay','mv','skip','subs','tz','bh','bt','pend','bvs','inbox','inlog'];
-const HAS_CLAUDE=!!(window.claude&&window.claude.use),NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()),APPV='2.2.0';
+const D=()=>({v:1,setup:0,ts:0,set:{co:{name:'',street:'',city:'',seat:'',court:'',hrb:'',gf:'',stnr:'',ustid:'',phone:'',mail:'',web:'',bank:'',iban:'',bic:''},vm:'soll',eb:'inv',uva:'m',dfv:0,vu:'',heb:'',mz:'3,5',soli:'5,5',bw:'70',gwg:'800',py:{},bal0:'',r0:{v:'',k:'',g:''},sy:String(new Date().getFullYear()),ecv:2,ai:1,res:'0',fx:FX(),fxv:2,tv:3,sk:'2',skDays:'7',skOn:1,nl:[{id:'n1',ab:'',pc:''}],zpAuto:1,zp:ZP(),bog1:'',bog2:'',bogTop:'90',bogTop2:'30',bogBot:'30',bogHead:1,bogFoot:1,bogAng:0,sbDef:'0',sbY:'5',lockMin:'5',awayMin:'1',bz:'1,52',mFrist:'10',ndocs:NDOCS.slice(),stdK:'38',dv:{ber:'',man:'',skr:'03',len:'4',wj:'01'},acc:{},lastBk:0,bl:'',days:'14',angDays:'30',resName:'Rücklagenkonto',logo:'',logoW:0,logoH:0,ecat:ECAT0.slice()},cat:CAT(),txt:TXT(),cust:[],ang:[],inv:[],inc:[],exp:[],tr:[],pay:[],mv:[],skip:[],subs:[],tz:[],bh:[],bt:[],pend:[],bvs:[],chlog:[]});
+const KEYS=['set','cat','txt','cust','ang','inv','inc','exp','tr','pay','mv','skip','subs','tz','bh','bt','pend','bvs','inbox','inlog','chlog'];
+const HAS_CLAUDE=!!(window.claude&&window.claude.use),NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()),APPV='2.3.0';
 /* Anbieter-Angaben für Impressum und Datenschutz: kommen aus der Datei anbieter.js (eigenständige Version) */
 const VENDOR={name:'Miroslav Bojanic',street:'Auf den Hirtenwiesen 7',city:'63165 Mühlheim am Main',mail:'bojanicm041285@gmail.com',phone:'',web:'https://mikimaus85.github.io/trockenbau/'};
 const NDOCS=['Freistellungsbescheinigung § 48b EStG','Bescheinigung USt 1 TG (§ 13b UStG)','Unbedenklichkeitsbescheinigung Krankenkasse','Unbedenklichkeitsbescheinigung SOKA-BAU','Unbedenklichkeitsbescheinigung BG BAU','Mindestlohn-Erklärung','Gewerbeanmeldung / Handwerksrolle','Nachweis Betriebshaftpflicht'];
@@ -301,7 +301,7 @@ function imgMigrate(){if(!S)return false;let ch=false;IMGK.forEach(k=>{if(S.set[
 function persist(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}
 let locT=null;
 function flushLocal(){if(locT){clearTimeout(locT);locT=null;saveLocal()}}
-function save(){if(!S)return;S.ts=Date.now();GEN++;sySchedule();clearTimeout(locT);locT=setTimeout(()=>{locT=null;saveLocal()},400);clearTimeout(pushT);pushT=setTimeout(()=>{pushT=null;pushCloud()},1500)}
+function save(){if(!S)return;S.ts=Date.now();if(!SYSAVE&&S.loc&&S.loc.gcid&&!S.loc.led)S.loc.led=S.ts;GEN++;sySchedule();clearTimeout(locT);locT=setTimeout(()=>{locT=null;saveLocal()},400);clearTimeout(pushT);pushT=setTimeout(()=>{pushT=null;pushCloud()},1500)}
 window.addEventListener('pagehide',()=>{flushLocal()});
 function chunks(str){const a=[];for(let i=0;i<str.length;i+=CH)a.push(str.slice(i,i+CH));return a.length?a:['']}
 const base=()=>'data/users/'+UIDX+'/';
@@ -1228,11 +1228,11 @@ function dsKillCust(c){const D=kdDocs(c),ids=new Set(D.inv.map(v=>v.id)),aid=new
  D.inv.concat(D.ang).forEach(o=>(o.fl||[]).forEach(attDel));
  S.inc.forEach(x=>{if(ids.has(x.inv)){const v=D.inv.find(v=>v.id===x.inv);x.n='Zahlung '+(v?v.no:'')+' (Kundendaten gelöscht)';x.inv=''}});
  if(nm.length>2)S.mv.forEach(m=>{if(m.n&&m.n.includes(nm))m.n=m.n.split(nm).join('[gelöscht]')});
- S.inv=S.inv.filter(v=>!ids.has(v.id));S.ang=S.ang.filter(a=>!aid.has(a.id));S.cust=S.cust.filter(x=>x!==c);return D.inv.length+D.ang.length}
+ if(nm.length>2)(S.chlog||[]).forEach(e=>{if(e.l&&e.l.includes(nm))e.l=e.l.split(nm).join('[gelöscht]')});S.inv=S.inv.filter(v=>!ids.has(v.id));S.ang=S.ang.filter(a=>!aid.has(a.id));S.cust=S.cust.filter(x=>x!==c);return D.inv.length+D.ang.length}
 function dsKillSub(x){const nm=x.n||'';let n=0;Object.values(x.files||{}).forEach(L=>L.forEach(f=>{attDel(f);n++}));(x.arch||[]).forEach(e=>e.files.forEach(f=>{attDel(f);n++}));
  S.exp.forEach(e=>{if(e.sub===x.id){(e.fl||[]).forEach(attDel);e.fl=[];e.sub='';if(nm.length>2){e.n=String(e.n||'').split(nm).join('[gelöscht]');e.sn=String(e.sn||'').split(nm).join('[gelöscht]')}}});
  if(nm.length>2)S.mv.forEach(m=>{if(m.n&&m.n.includes(nm))m.n=m.n.split(nm).join('[gelöscht]')});
- S.subs=S.subs.filter(s=>s!==x);return n}
+ if(nm.length>2)(S.chlog||[]).forEach(e=>{if(e.l&&e.l.includes(nm))e.l=e.l.split(nm).join('[gelöscht]')});S.subs=S.subs.filter(s=>s!==x);return n}
 function dsLog(r,n){(S.set.dslog=S.set.dslog||[]).unshift({d:today(),k:r.k==='kd'?'Kunde':'Subunternehmer',ref:r.ref||('S-'+String(r.o.id).slice(-6)),n,why:'Aufbewahrungsfrist bis '+dt(r.until)+' abgelaufen'});S.set.dslog=S.set.dslog.slice(0,500)}
 async function dsDel(L){if(!L.length)return;if(!await ask(`${L.length===1?'„'+esc(L[0].name)+'“':L.length+' Einträge'} jetzt endgültig löschen? Gelöscht werden die Stammdaten, alle Angebote, Rechnungen, Bescheinigungen und Dateien dazu. Beträge in alten Jahren bleiben ohne Namen erhalten. Das lässt sich nicht rückgängig machen.`,'Endgültig löschen','or'))return;
  L.forEach(r=>{const n=r.k==='kd'?dsKillCust(r.o):dsKillSub(r.o);dsLog(r,n)});KDI=null;save();redraw();toast('Gelöscht und im Löschprotokoll vermerkt')}
@@ -1941,7 +1941,39 @@ const DICT=[
 [': 8 Jahre (§ 147 AO)',': 8 godina (§ 147 AO)'],
 ['Kundendaten gelöscht','podaci kupca obrisani'],
 ['jetzt löschen','obriši sada'],
-['Jahren','godina']
+['Jahren','godina'],
+['Vorher bitte erledigen:','Pre toga obavi:'],
+['Auf ','Na '],
+['beiden','oba'],
+['Geräten „Jetzt abgleichen“ tippen, damit überall alles da ist.','uređaja dodirni „Uskladi sada“, da sve bude svuda.'],
+['Letzter Abgleich hier:','Poslednje usklađivanje ovde:'],
+['Auf diesem Gerät noch kein Abgleich seit dem Öffnen','Na ovom uređaju još nema usklađivanja od otvaranja'],
+['Komplettsicherung (.zip)','Kompletna rezervna kopija (.zip)'],
+['erstellen – sie enthält auch alle Belege und Fotos, die JSON-Sicherung nicht.','napravi – sadrži i sve priznanice i fotografije, JSON kopija ne.'],
+['Letzte Sicherung:','Poslednja kopija:'],
+['Noch keine Sicherung erstellt','Još nije napravljena kopija'],
+['Danach auch auf dem','Zatim i na'],
+['zweiten Gerät','drugom uređaju'],
+['ausschalten (dort ohne Drive-Löschen), sonst lädt es seine Daten wieder hoch.','isključi (tamo bez brisanja na Drive-u), inače ponovo otprema svoje podatke.'],
+['Zusätzlich alle Abgleich-Daten aus Google Drive löschen (betrifft auch das andere Gerät; nicht im Papierkorb wiederherstellbar)','Dodatno obriši sve podatke usklađivanja sa Google Drive-a (odnosi se i na drugi uređaj; ne može se vratiti iz korpe)'],
+['Erst sichern','Prvo sačuvaj'],
+['Es gibt keine Komplettsicherung von heute. Trotzdem die Abgleich-Daten in Google Drive endgültig löschen?','Nema kompletne kopije od danas. Ipak trajno obrisati podatke usklađivanja na Google Drive-u?'],
+['Trotzdem löschen','Ipak obriši'],
+['Änderungen vom anderen Gerät','Promene sa drugog uređaja'],
+['Änderungsverlauf','Istorija promena'],
+['Änderungen','promene'],
+['Änderung','promena'],
+['Wer hat wann was neu angelegt, geändert oder gelöscht – aus allen abgeglichenen Geräten, letzte 90 Tage.','Ko je kada šta napravio, promenio ili obrisao – sa svih usklađenih uređaja, poslednjih 90 dana.'],
+['Noch keine Änderungen abgeglichen.','Još nema usklađenih promena.'],
+['Name dieses Geräts bzw. wer es benutzt (erscheint auf dem anderen Gerät)','Naziv ovog uređaja odnosno ko ga koristi (prikazuje se na drugom uređaju)'],
+['anderes Gerät','drugi uređaj'],
+['geändert','promenjeno'],
+['gelöscht','obrisano'],
+['neu','novo'],
+['Prüfliste-Eintrag','Stavka liste za proveru'],
+['Kontobewegung','Promet na računu'],
+['Zu prüfen:','Za proveru:'],
+['Einnahme','Prihod']
 ];
 
 const LANG={cur:'de',re:null,map:new Map(),obs:null,busy:false};
@@ -2040,20 +2072,50 @@ async function syFiles(byN){const R=[...fileRefs().values()].filter(d=>d.s!=='c'
    else{const x=await encOf(d);if(!x)continue;const pt=await decU8(KEY,x.e.slice(),'beleg');await gPut(nm,await encU8(SYK,pt,'syncf'))}n++}catch(e){}}
  return {n,left}}
 function syDup(){const m={},d=[];S.inv.forEach(v=>{if(v.storno)return;const k=String(v.no);if(m[k])d.push(k);m[k]=1});return [...new Set(d)]}
+
+/* ================= Änderungsprotokoll beim Abgleich (wer, wann, was) ================= */
+const CHK={cust:['Kunde','Kunden'],ang:['Angebot','Angebote'],inv:['Rechnung','Rechnungen'],inc:['Einnahme','Einnahmen'],exp:['Ausgabe','Ausgaben'],subs:['Subunternehmer','Subunternehmer'],mv:['Kontobewegung','Kontobewegungen'],pend:['Prüfliste-Eintrag','Prüfliste-Einträge'],inbox:['Dokument zum Prüfen','Dokumente zum Prüfen'],bvs:['Bauvorhaben','Bauvorhaben'],tr:['Rücklagen-Buchung','Rücklagen-Buchungen'],pay:['Steuerzahlung','Steuerzahlungen'],tz:['Termin','Termine'],cat:['Leistung','Leistungen'],txt:['Textbaustein','Textbausteine'],bh:['Eintrag','Einträge'],bt:['Eintrag','Einträge'],skip:['Eintrag','Einträge']};
+const CHSKIP=new Set(['chlog','inlog']);
+function chLabel(k,x){if(!x)return '';const t=(CHK[k]||['Eintrag'])[0],e=v=>eur(+v||0);
+ switch(k){case 'inv':return `${x.type==='ab'?'Abschlagsrechnung':x.type==='st'?'Stornorechnung':'Rechnung'} ${x.no||''}${x.c&&x.c.name?' · '+x.c.name:''}${x.grossDue!=null?' · '+e(x.grossDue):''}`;
+  case 'ang':return `Angebot ${x.no||''}${x.c&&x.c.name?' · '+x.c.name:''}${x.gross!=null?' · '+e(x.gross):''}`;
+  case 'cust':return 'Kunde '+(x.name||'');case 'subs':return 'Subunternehmer '+(x.n||'');
+  case 'exp':return `Ausgabe ${x.n||x.sn||x.c||''} · ${e(x.a)}`;case 'inc':return `Einnahme ${x.n||''} · ${e(x.a)}`;
+  case 'mv':return `Kontobewegung ${x.n||''} · ${e(x.a)}`;case 'pend':return 'Prüfliste: '+(x.name||'');case 'inbox':return 'Zu prüfen: '+(x.name||'');
+  default:return t+(x.n||x.name||x.no?' '+(x.n||x.name||x.no):'')}}
+function chLabels(D){const o={};for(const k in D)if(isIdArr(D[k])&&!CHSKIP.has(k)){o[k]={};D[k].forEach(x=>o[k][x.id]=String(chLabel(k,x)).slice(0,120))}return o}
+function chDevName(){const L=syLoc();if(L.dname)return L.dname;const u=navigator.userAgent;return /iPad/.test(u)?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?'Android-Gerät':'Computer'}
+function chDiff(D,B,LB){const out=[],t=syLoc().led||Date.now(),dev=syLoc().dev,dn=chDevName(),add=(k,a,l)=>out.push({id:uid(),t,dev,dn,k,a,l});
+ for(const k in D){if(CHSKIP.has(k))continue;const v=D[k],b=B[k];
+  if(k==='set'){const bs=b&&typeof b==='object'?b:{};if(Object.keys(v||{}).some(q=>hJ(v[q])!==bs[q])||Object.keys(bs).some(q=>!(q in (v||{}))))add('set','g','Einstellungen');continue}
+  if(isIdArr(v)){const bm=b&&typeof b==='object'?b:{},ids=new Set();const L1=[];v.forEach(x=>{ids.add(x.id);if(!(x.id in bm))L1.push(['n',chLabel(k,x)]);else if(hJ(x)!==bm[x.id])L1.push(['g',chLabel(k,x)])});
+   Object.keys(bm).forEach(id=>{if(!ids.has(id))L1.push(['d',((LB||{})[k]||{})[id]||(CHK[k]||['Eintrag'])[0]])});
+   ['n','g','d'].forEach(a=>{const A=L1.filter(z=>z[0]===a);if(A.length>5)add(k,a,A.length+' '+(CHK[k]||['','Einträge'])[1]);else A.forEach(z=>add(k,a,z[1]))});continue}
+  if(typeof b==='string'&&hJ(v)!==b)add(k,'g',(CHK[k]||['Daten'])[0])}
+ return out}
+function chTrim(a){const lim=Date.now()-90*864e5;return a.filter(e=>e.t>=lim).sort((x,y)=>y.t-x.t).slice(0,300)}
+const CHA={n:'neu',g:'geändert',d:'gelöscht'};
+function chRow(e){return `<div class="bk"><span><b>${esc(e.l)}</b><br><small>${esc(e.dn||'anderes Gerät')} · ${new Date(e.t).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'})}</small></span><span class="tag ${e.a==='d'?'r':e.a==='n'?'g':'o'}">${CHA[e.a]}</span></div>`}
+function chShow(E,n){if(!E.length)return;if($('modal').innerHTML.trim()||$('lk')&&$('lk').style.display!=='none'&&$('lk').offsetParent){if((n||0)<60)setTimeout(()=>chShow(E,(n||0)+1),2000);return}const by={};E.forEach(e=>{(by[e.dn||'anderes Gerät']=by[e.dn||'anderes Gerät']||[]).push(e)});
+ modal(`<p style="margin-top:0"><b>Änderungen vom anderen Gerät</b></p>${Object.entries(by).map(([d,L])=>`<p class="note" style="margin:6px 0 2px">${esc(d)} · ${L.length} Änderung${L.length>1?'en':''}</p>`+L.slice(0,20).map(chRow).join('')+(L.length>20?`<p class="note">… und ${L.length-20} weitere (Einstellungen → Abgleich → Änderungsverlauf)</p>`:'')).join('')}`,[{l:'OK',v:1,c:'pr'}])}
+IN.dname=el=>{syLoc().dname=el.value.trim().slice(0,40);SYSAVE=1;save();SYSAVE=0};
+function chCard(){const L=(S.chlog||[]).slice(0,40);return `<details class="card"><summary><b>Änderungsverlauf (${(S.chlog||[]).length})</b></summary><p class="note">Wer hat wann was neu angelegt, geändert oder gelöscht – aus allen abgeglichenen Geräten, letzte 90 Tage.</p>${L.map(chRow).join('')||'<p class="note">Noch keine Änderungen abgeglichen.</p>'}</details>`}
 async function syncNow(manual){if(SYRUN||!S||!KEY)return;const L0=syLoc();if(!L0.gcid)return;if(!gTok()){syStat('Google-Anmeldung nötig – „Mit Google verbinden“ tippen');if(manual)gLogin();return}
  SYRUN=true;SYC=0;syStat('Abgleich läuft …');
  try{const files=await gList(),byN={};files.forEach(f=>{(byN[f.name]=byN[f.name]||[]).push(f)});
   if(!SYK){if(L0.sk)SYK=await crypto.subtle.importKey('raw',b64d(L0.sk),'AES-GCM',false,['encrypt','decrypt']);else if(!await syPass(byN)){SYRUN=false;return}}
   if(!L0.dev)L0.dev=uid();
+  if(L0.sb){const E=chDiff(syData(),L0.sb,L0.sl);if(E.length){S.chlog=chTrim((S.chlog||[]).concat(E));SYSAVE=1;save();SYSAVE=0}}
   const sf=(byN['tbgv_state.bin']||[])[0],rh=sf&&sf.appProperties?sf.appProperties.h:'',Lc=syData(),lh=hJ(Lc);let M=Lc;
   if(!(sf&&rh&&rh===L0.sh&&lh===L0.sh)){
    if(sf){const R=JSON.parse(TD.decode(await decU8(SYK,await gGet(sf.id),'sync')));M=syMerge(Lc,R.d||{},L0.sb||null)}
    const mh=hJ(M);if(mh!==lh)syApply(M);
    if(!sf||mh!==rh)await gPut('tbgv_state.bin',await encU8(SYK,TE.encode(JSON.stringify({v:1,dev:L0.dev,at:Date.now(),d:M})),'sync'),sf&&sf.id,{h:mh});
-   L0.sb=syHashes(M);L0.sh=mh}
+   const seen=new Set(L0.cs||[]),nw=(M.chlog||[]).filter(e=>e.dev!==L0.dev&&!seen.has(e.id));if(L0.sb&&nw.length)setTimeout(()=>chShow(nw.sort((a,b)=>b.t-a.t)),300);L0.cs=(M.chlog||[]).map(e=>e.id);
+   L0.sb=syHashes(M);L0.sh=mh;L0.sl=chLabels(M);L0.led=0}
   await syImg(byN);const fr=await syFiles(byN);L0.sat=Date.now();SYSAVE=1;save();SYSAVE=0;
   const dup=syDup(),tm=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
-  syStat('Abgleich aktuell · '+tm+(fr.n?' · '+fr.n+' Datei(en) übertragen':'')+(fr.left?' · weitere folgen':'')+(SYC?' · '+SYC+' gleichzeitige Änderung(en): die neuere Fassung dieses Geräts wurde behalten':'')+(dup.length?' · Achtung: Rechnungsnummer doppelt: '+dup.join(', '):''));
+  syStat((SYOK=Date.now(),'Abgleich aktuell · ')+tm+(fr.n?' · '+fr.n+' Datei(en) übertragen':'')+(fr.left?' · weitere folgen':'')+(SYC?' · '+SYC+' gleichzeitige Änderung(en): die neuere Fassung dieses Geräts wurde behalten':'')+(dup.length?' · Achtung: Rechnungsnummer doppelt: '+dup.join(', '):''));
   if(fr.left)setTimeout(()=>syncNow(),1500)}
  catch(e){syStat(e&&e.code==='auth'?'Google-Anmeldung nötig – „Mit Google verbinden“ tippen':'Abgleich nicht möglich (Internet?). Wird später wiederholt.')}
  finally{SYRUN=false}}
@@ -2061,7 +2123,15 @@ function sySchedule(){if(SYSAVE||!S||!S.loc||!S.loc.gcid||!S.loc.sk||!gTok())ret
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S&&KEY&&S.loc&&S.loc.sk&&gTok()&&Date.now()-(S.loc.sat||0)>60000)syncNow()});
 IN.gcid=el=>{syLoc().gcid=el.value.trim();SYSAVE=1;save();SYSAVE=0};
 A.gLogin=()=>gLogin();A.syNow=()=>syncNow(true);
-A.syOff=async()=>{const r=await modal('<p style="margin-top:0"><b>Abgleich ausschalten</b></p><p>Die Daten auf diesem Gerät bleiben erhalten.</p><label class="ck"><input type="checkbox" id="m_sd"><span>Zusätzlich alle Abgleich-Daten aus Google Drive löschen (betrifft auch das andere Gerät)</span></label>',[{l:'Abbrechen',v:0},{l:'Ausschalten',v:1,c:'or'}]);if(!r.v)return;
+let SYOK=0;
+A.syOff=async()=>{const L=syLoc(),now=Date.now(),lb=S.set.lastBk||0,bkOk=lb&&now-lb<864e5,syOk=SYOK&&now-SYOK<6e5,ti=t=>new Date(t).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'});
+ const r=await modal(`<p style="margin-top:0"><b>Abgleich ausschalten</b></p><p>Die Daten auf diesem Gerät bleiben erhalten. <b>Vorher bitte erledigen:</b></p><ol class="syck">
+<li class="${syOk?'ok':'no'}">Auf <b>beiden</b> Geräten „Jetzt abgleichen“ tippen, damit überall alles da ist.<br><small>${SYOK?'Letzter Abgleich hier: '+ti(SYOK):'Auf diesem Gerät noch kein Abgleich seit dem Öffnen'}</small></li>
+<li class="${bkOk?'ok':'no'}"><b>Komplettsicherung (.zip)</b> erstellen – sie enthält auch alle Belege und Fotos, die JSON-Sicherung nicht.<br><small>${lb?'Letzte Sicherung: '+ti(lb):'Noch keine Sicherung erstellt'}</small></li>
+<li>Danach auch auf dem <b>zweiten Gerät</b> ausschalten (dort ohne Drive-Löschen), sonst lädt es seine Daten wieder hoch.</li></ol>
+<label class="ck"><input type="checkbox" id="m_sd"><span>Zusätzlich alle Abgleich-Daten aus Google Drive löschen (betrifft auch das andere Gerät; nicht im Papierkorb wiederherstellbar)</span></label>`,[{l:'Abbrechen',v:0},...(bkOk?[]:[{l:'Erst sichern',v:2,c:'pr'}]),{l:'Ausschalten',v:1,c:'or'}]);
+ if(r.v===2){await A.bkZip();return A.syOff()}if(!r.v)return;
+ if(r.f.m_sd&&!bkOk&&!await ask('Es gibt keine Komplettsicherung von heute. Trotzdem die Abgleich-Daten in Google Drive endgültig löschen?','Trotzdem löschen','or'))return;
  clearTimeout(SYT);for(let i=0;i<60&&SYRUN;i++)await new Promise(r=>setTimeout(r,250));const cid=syLoc().gcid;S.loc={gcid:cid};SYK=null;SYSAVE=1;save();SYSAVE=0;
  if(r.f.m_sd&&gTok()){try{const L=await gList();for(const f of L)if(/^tbgv_/.test(f.name))await gDel(f.id);toast('Abgleich-Daten in Google Drive gelöscht')}catch(e){toast('Löschen in Google Drive nicht möglich')}}
  const t=gTok();if(t)fetch('https://oauth2.googleapis.com/revoke?token='+encodeURIComponent(t),{method:'POST'}).catch(()=>{});sessionStorage.removeItem('tb_gt');syStat('');redraw()};
@@ -2070,6 +2140,7 @@ function syncCard(){const L=syLoc(),on=!!L.sk;return `<h2>Abgleich zwischen zwei
  <p class="note">Weiterleitungs-Adresse für die Google Cloud Console: <b>${esc(location.origin+location.pathname)}</b></p>
  <div class="btns"><button class="pr" data-a="gLogin">${gTok()?'Neu mit Google anmelden':'Mit Google verbinden'}</button>${on?'<button class="sec" data-a="syNow">Jetzt abgleichen</button>':''}</div>
  <p class="note" id="sys" aria-live="polite">${esc(SYMSG||(on?(gTok()?'Bereit':'Google-Anmeldung nötig'):'Noch nicht eingerichtet'))}</p>
+ ${on?fld('Name dieses Geräts bzw. wer es benutzt (erscheint auf dem anderen Gerät)',`<input data-in="dname" value="${esc(L.dname||'')}" placeholder="${esc(chDevName())}, z. B. „Miroslav iPhone“ oder „Büro“">`)+chCard():''}
  ${on||L.gcid?'<button class="sec sm" data-a="syOff">Abgleich ausschalten</button>':''}
  <p class="note">Rechnungen möglichst auf einem Gerät zur Zeit schreiben. Entstehen ohne Abgleich auf beiden Geräten Rechnungen, kann eine Nummer doppelt vorkommen; die App warnt dann. Bei gleichzeitigen Änderungen desselben Eintrags bleibt die Fassung des Geräts, das abgleicht.</p></div>`}
 
