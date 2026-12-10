@@ -1,6 +1,6 @@
 /* Trockenbau Geldverteiler – Offline-Speicher und Teilen-Ziel.
    Bei jedem Update VERSION erhöhen, sonst laden die Geräte die neue Fassung nicht. */
-const VERSION='tbgv-2.5.2';
+const VERSION='tbgv-2.6.1';
 const CORE=['./','index.html','anbieter.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png','favicon-32.png','datenschutz.html','impressum.html','nutzungsbedingungen.html','support.html'];
 const OPT=['jspdf.umd.min.js','pdf.min.js','pdf.worker.min.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>Promise.all(CORE.concat(OPT).map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{}))))
