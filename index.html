@@ -304,7 +304,7 @@ function rfSync(){POTS[1][1]=rfI().kap?'Körperschaftsteuer + Soli':'Einkommenst
 const CO_F=[['name','Firmenname mit Rechtsform','z. B. Muster Trockenbau GmbH'],['street','Straße und Hausnummer',''],['city','PLZ und Ort','z. B. 63065 Offenbach am Main'],['seat','Sitz der Gesellschaft','z. B. Offenbach am Main'],['court','Registergericht','z. B. Amtsgericht Offenbach'],['hrb','Handelsregisternummer','z. B. HRB 12345'],['gf','Geschäftsführer (alle, Vor- und Nachname)',''],['stnr','Steuernummer',''],['ustid','USt-IdNr.','DE…'],['phone','Telefon',''],['mail','E-Mail (auch Absender der E-Rechnung)',''],['web','Website (erscheint auf Angeboten, Rechnungen und Mahnungen)','z. B. www.muster-trockenbau.de'],['bank','Bank',''],['iban','IBAN',''],['bic','BIC','']];
 const D=()=>({v:1,setup:0,ts:0,set:{co:{kz:'',fdf:'',rf:'',klu:0,ar:'',kpn:'',kps:'',kpc:'',kph:'',name:'',street:'',city:'',seat:'',court:'',hrb:'',gf:'',stnr:'',ustid:'',phone:'',mail:'',web:'',bank:'',iban:'',bic:''},vm:'soll',eb:'inv',uva:'m',dfv:0,vu:'',heb:'',mz:'3,5',soli:'5,5',est:'30',bw:'70',gwg:'800',py:{},bal0:'',r0:{v:'',k:'',g:''},sy:String(new Date().getFullYear()),ecv:2,ai:1,res:'0',fx:FX(),fxv:2,tv:3,sk:'2',skDays:'7',skOn:1,nl:[{id:'n1',ab:'',pc:''}],zpAuto:1,zp:ZP(),bog1:'',bog2:'',bogTop:'90',bogTop2:'30',bogBot:'30',bogHead:1,bogFoot:1,bogAng:0,sbDef:'0',sbY:'5',lockMin:'5',awayMin:'1',bz:'1,52',mFrist:'10',ndocs:NDOCS.slice(),stdK:'38',dv:{ber:'',man:'',skr:'03',len:'4',wj:'01'},acc:{},lastBk:0,bkEvery:'7',stbRh:'m',stbDay:'10',stbDone:{},bl:'',days:'14',angDays:'30',resName:'Rücklagenkonto',logo:'',logoW:0,logoH:0,ecat:ECAT0.slice()},cat:CAT(),txt:TXT(),cust:[],ang:[],inv:[],inc:[],exp:[],tr:[],pay:[],mv:[],skip:[],subs:[],tz:[],bh:[],bt:[],pend:[],bvs:[],chlog:[],lvs:[],alog:[]});
 const KEYS=['set','cat','txt','cust','ang','inv','inc','exp','tr','pay','mv','skip','subs','tz','bh','bt','pend','bvs','inbox','inlog','chlog','lvs','alog'];
-const HAS_CLAUDE=!!(window.claude&&window.claude.use),NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()),APPV='2.11.0';
+const HAS_CLAUDE=!!(window.claude&&window.claude.use),NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()),APPV='2.11.1';
 /* Anbieter-Angaben für Impressum und Datenschutz: kommen aus der Datei anbieter.js (eigenständige Version) */
 const VENDOR={name:'Miroslav Bojanic',street:'Auf den Hirtenwiesen 7',city:'63165 Mühlheim am Main',mail:'bojanicm041285@gmail.com',phone:'',web:'https://mikimaus85.github.io/trockenbau/'};
 const NDOCS=['Freistellungsbescheinigung § 48b EStG','Bescheinigung USt 1 TG (§ 13b UStG)','Unbedenklichkeitsbescheinigung Krankenkasse','Unbedenklichkeitsbescheinigung SOKA-BAU','Unbedenklichkeitsbescheinigung BG BAU','Mindestlohn-Erklärung','Gewerbeanmeldung / Handwerksrolle','Nachweis Betriebshaftpflicht','Unbedenklichkeitsbescheinigung Finanzamt'];
@@ -2832,7 +2832,7 @@ async function gLogin(){const cid=String(syLoc().gcid||'').trim();if(!cid){toast
 async function gF(url,opt){opt=opt||{};const t=gTok();if(!t)throw {code:'auth'};opt.headers=Object.assign({Authorization:'Bearer '+t},opt.headers||{});const r=await fetch(url,opt);if(r.status===401){localStorage.removeItem('tb_gt');throw {code:'auth'}}if(!r.ok)throw {code:'http',status:r.status};return r}
 let GFOK='';
 async function gList(){const fo=gFold();if(fo&&GFOK!==fo){let ok=false;try{const r=await gF(GAPI+'/files/'+fo+'?fields=id,mimeType,trashed,capabilities(canAddChildren)&supportsAllDrives=true'),j=await r.json();ok=j.mimeType==='application/vnd.google-apps.folder'&&!j.trashed&&(!j.capabilities||j.capabilities.canAddChildren!==false)}catch(e){if(e&&e.code==='auth')throw e}if(!ok)throw {code:'fold'};GFOK=fo}
- let out=[],pt='';do{const r=await gF(GAPI+'/files?'+(fo?'q='+encodeURIComponent("'"+fo+"' in parents and trashed=false")+'&supportsAllDrives=true&includeItemsFromAllDrives=true':'spaces=appDataFolder')+'&pageSize=1000&fields=nextPageToken,files(id,name,appProperties)'+(pt?'&pageToken='+encodeURIComponent(pt):''));const j=await r.json();out=out.concat(j.files||[]);pt=j.nextPageToken||''}while(pt);return out}
+ let out=[],pt='';do{const r=await gF(GAPI+'/files?'+(fo?'q='+encodeURIComponent("'"+fo+"' in parents and trashed=false")+'&orderBy=createdTime&supportsAllDrives=true&includeItemsFromAllDrives=true':'spaces=appDataFolder')+'&pageSize=1000&fields=nextPageToken,files(id,name,appProperties)'+(pt?'&pageToken='+encodeURIComponent(pt):''));const j=await r.json();out=out.concat(j.files||[]);pt=j.nextPageToken||''}while(pt);return out}
 async function gGet(id){return new Uint8Array(await (await gF(GAPI+'/files/'+id+'?alt=media&supportsAllDrives=true')).arrayBuffer())}
 async function gPut(name,bytes,id,props){const meta=id?{}:{name,parents:[gFold()||'appDataFolder']};if(props)meta.appProperties=props;const b='tbgv'+uid(),head=TE.encode('--'+b+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(meta)+'\r\n--'+b+'\r\nContent-Type: application/octet-stream\r\n\r\n'),tail=TE.encode('\r\n--'+b+'--'),body=new Uint8Array(head.length+bytes.length+tail.length);body.set(head);body.set(bytes,head.length);body.set(tail,head.length+bytes.length);
  const r=await gF(GUP+'/files'+(id?'/'+id:'')+'?uploadType=multipart&supportsAllDrives=true&fields=id',{method:id?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body});return (await r.json()).id}
@@ -2855,6 +2855,15 @@ function syMerge(L,R,B){const first=!B,pref=first?'r':'l';B=B||{};const M={},key
    (r||[]).forEach(x=>{if(seen.has(x.id))return;const v=syPick(undefined,x,bm[x.id],false,true,pref);if(v.k)out.push(v.v)});M[k]=out;continue}
   const v=syPick(l,r,typeof b==='string'?b:undefined,l!==undefined,r!==undefined,pref);if(v.k)M[k]=v.v}
  return M}
+/* Reihenfolge-unabhängiger Vergleich zweier Stände (sonst laden Geräte denselben Inhalt immer wieder hoch) */
+function syCanon(D){const o={};Object.keys(D||{}).sort().forEach(k=>{const v=D[k];if(k==='set'){o.set={};Object.keys(v||{}).sort().forEach(q=>o.set[q]=hJ(v[q]))}else if(isIdArr(v))o[k]=v.map(x=>x.id+':'+hJ(x)).sort();else o[k]=hJ(v)});return JSON.stringify(o)}
+const sySame=(a,b)=>syCanon(a)===syCanon(b);
+/* Ein Abgleich-Schritt ohne Netz. R.hist = Prüfsummen aller Vorgänger-Stände. Fehlt darin unser letzter Stand, hat ein anderes Gerät
+   ihn gleichzeitig überschrieben: dann gilt der letzte gemeinsame Stand als Basis, damit nichts fälschlich als gelöscht gilt. */
+function syStep(Lc,R,L0){if(!R)return {M:Lc,hist:[],fork:false};const d=R.d||{},H=Array.isArray(R.hist)?R.hist:null;let B=L0.sb||null,fork=false;
+ if(B&&H&&L0.sh&&!H.includes(L0.sh)){fork=true;const p=(L0.sp||[]).find(x=>H.includes(x.h));B=p?p.b:{}}
+ let M=syMerge(Lc,d,B);if(sySame(M,d))M=d;const hist=(H||[]).slice(),dh=hJ(d);if(!hist.includes(dh))hist.push(dh);if(L0.sh&&!hist.includes(L0.sh))hist.push(L0.sh);return {M,hist,fork}}
+function syBase(L0,M,mh){if(L0.sb&&L0.sh&&L0.sh!==mh)L0.sp=[{h:L0.sh,b:L0.sb}].concat(L0.sp||[]).slice(0,3);L0.sb=syHashes(M);L0.sh=mh}
 function syApply(M){const lc=S.loc,dr=S.draft;S=norm(Object.assign({},S,M));S.loc=lc;if(dr)S.draft=dr;GEN++;SYSAVE=1;save();SYSAVE=0;if(tab!=='ed'&&!$('modal').innerHTML.trim())draw()}
 async function syPass(byN){const r=await modal(`<p style="margin-top:0"><b>Abgleich-Passwort</b></p><p class="note">Mit diesem Passwort werden die Daten in Google Drive verschlüsselt. Auf allen Geräten genau dasselbe verwenden, mindestens 10 Zeichen. Es ist unabhängig vom App-Passwort.</p>${fld('Abgleich-Passwort','<input type="password" id="m_sp" autocomplete="new-password">')}`,[{l:'Abbrechen',v:0},{l:'Weiter',v:1,c:'pr'}]);if(!r.v)return false;const pw=String(r.f.m_sp||'');if(pw.length<10){toast('Mindestens 10 Zeichen');return false}
  const mf=(byN['tbgv_meta.json']||[])[0];let salt,key;
@@ -2906,29 +2915,31 @@ IN.chf=el=>{CHF=el.value;const d=$('chl');if(d)d.innerHTML=chList()};
 function chCard(){const A=S.chlog||[],cnt={};A.forEach(e=>{const d=e.dn||'anderes Gerät';cnt[d]=(cnt[d]||0)+1});const devs=Object.keys(cnt).sort();if(CHF&&!cnt[CHF])CHF='';return `<details class="card"><summary><b>Änderungsverlauf (${A.length})</b></summary><p class="note">Wer hat wann was neu angelegt, geändert oder gelöscht – aus allen abgeglichenen Geräten, letzte 90 Tage, neueste zuerst.</p>${devs.length>1?fld('Gerät',`<select data-in="chf"><option value="">Alle Geräte (${A.length})</option>${devs.map(d=>`<option value="${esc(d)}"${d===CHF?' selected':''}>${esc(d)} (${cnt[d]})</option>`).join('')}</select>`):''}<div id="chl">${chList()}</div></details>`}
 async function syncNow(manual){if(SYRUN||!S||!KEY)return;const L0=syLoc();if(!L0.gcid)return;if(!gTok()){syStat(GERR||'Google-Anmeldung nötig – „Mit Google verbinden“ tippen');syLed();if(manual)gLogin();return}
  SYRUN=true;SYC=0;syStat('Abgleich läuft …');syLed();
- try{if(!L0.acct||L0.acctT!==gTok().slice(-12)){try{const u=(await (await gF('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress,displayName)')).json()).user||{},na=u.emailAddress||u.displayName||'';if(L0.acct&&na&&na!==L0.acct&&!gFold()){['sk','sb','sh','sl','si'].forEach(k=>delete L0[k]);L0.cs=[];SYK=null;toast('Anderes Google-Konto ('+na+'): Die Daten werden mit diesem Konto neu zusammengeführt, nichts wird gelöscht.')}L0.acct=na;L0.acctT=gTok().slice(-12);gFlags()}catch(e){}}
+ try{if(!L0.acct||L0.acctT!==gTok().slice(-12)){try{const u=(await (await gF('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress,displayName)')).json()).user||{},na=u.emailAddress||u.displayName||'';if(L0.acct&&na&&na!==L0.acct&&!gFold()){['sk','sb','sh','sp','sl','si'].forEach(k=>delete L0[k]);L0.cs=[];SYK=null;toast('Anderes Google-Konto ('+na+'): Die Daten werden mit diesem Konto neu zusammengeführt, nichts wird gelöscht.')}L0.acct=na;L0.acctT=gTok().slice(-12);gFlags()}catch(e){}}
   const files=await gList(),byN={};files.forEach(f=>{(byN[f.name]=byN[f.name]||[]).push(f)});
   if(!SYK){if(L0.sk)SYK=await crypto.subtle.importKey('raw',b64d(L0.sk),'AES-GCM',false,['encrypt','decrypt']);else if(!await syPass(byN)){SYRUN=false;return}}
   if(!L0.dev)L0.dev=uid();
   if(L0.sb){const E=chDiff(syData(),L0.sb,L0.sl);if(E.length){S.chlog=chTrim((S.chlog||[]).concat(E));SYSAVE=1;save();SYSAVE=0}}
-  const sf=(byN['tbgv_state.bin']||[])[0],rh=sf&&sf.appProperties?sf.appProperties.h:'',Lc=syData(),lh=hJ(Lc);let M=Lc;
+  const sf=(byN['tbgv_state.bin']||[])[0],rh=sf&&sf.appProperties?sf.appProperties.h:'',Lc=syData(),lh=hJ(Lc);let M=Lc,upH='';
   if(!(sf&&rh&&rh===L0.sh&&lh===L0.sh)){
-   if(sf){const R=JSON.parse(TD.decode(await decU8(SYK,await gGet(sf.id),'sync')));M=syMerge(Lc,R.d||{},L0.sb||null)}
-   if(Array.isArray(M.chlog))M.chlog=chTrim(M.chlog);const mh=hJ(M);if(mh!==lh)syApply(M);
-   if(!sf||mh!==rh)await gPut('tbgv_state.bin',await encU8(SYK,TE.encode(JSON.stringify({v:1,dev:L0.dev,at:Date.now(),d:M})),'sync'),sf&&sf.id,{h:mh});
+   let hist=[],same=false;if(sf){const R=JSON.parse(TD.decode(await decU8(SYK,await gGet(sf.id),'sync'))),st=syStep(Lc,R,L0);M=st.M;hist=st.hist;same=M===R.d}
+   if(Array.isArray(M.chlog))M.chlog=chTrim(M.chlog);const mh=hJ(M);if(mh!==lh&&!sySame(M,Lc))syApply(M);
+   if(!sf||(mh!==rh&&!(same&&hist.includes(mh)))){upH=mh;await gPut('tbgv_state.bin',await encU8(SYK,TE.encode(JSON.stringify({v:1,dev:L0.dev,at:Date.now(),hist:hist.filter(x=>x!==mh).concat(mh).slice(-300),d:M})),'sync'),sf&&sf.id,{h:mh})}
    const seen=new Set(L0.cs||[]),nw=(M.chlog||[]).filter(e=>e.dev!==L0.dev&&!seen.has(e.id));if(L0.sb&&nw.length)setTimeout(()=>chShow(nw.sort((a,b)=>b.t-a.t)),300);L0.cs=(M.chlog||[]).map(e=>e.id);
-   L0.sb=syHashes(M);L0.sh=mh;L0.sl=chLabels(M);L0.led=0}
+   syBase(L0,M,mh);L0.sl=chLabels(M);L0.led=0}
   await syImg(byN);const fr=await syFiles(byN);L0.sat=Date.now();L0.led=0;SYSAVE=1;save();SYSAVE=0;gFlags();
   const dup=syDup(),tm=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
   syStat((SYOK=Date.now(),'Abgleich aktuell · ')+tm+(fr.n?' · '+fr.n+' Datei(en) übertragen':'')+(fr.left?' · weitere folgen':'')+(SYC?' · '+SYC+' gleichzeitige Änderung(en): die neuere Fassung dieses Geräts wurde behalten':'')+(dup.length?' · Achtung: Rechnungsnummer doppelt: '+dup.join(', '):''));
-  if(fr.left)setTimeout(()=>syncNow(),1500)}
+  if(fr.left)setTimeout(()=>syncNow(),1500);
+  /* Kontrolle: Liegt noch unser Stand im Drive? Wenn ein Gerät dazwischenkam, gleich noch einmal zusammenführen */
+  else if(upH){try{const f=(await gList()).filter(f=>f.name==='tbgv_state.bin')[0];if(f&&f.appProperties&&f.appProperties.h!==upH)setTimeout(()=>syncNow(),1500+Math.random()*3500)}catch(e){}}}
  catch(e){syStat(e&&e.code==='auth'?'Google-Anmeldung nötig – „Mit Google verbinden“ tippen':e&&e.code==='fold'?'Gemeinsamer Ordner nicht erreichbar: Ist er für dieses Google-Konto als „Bearbeiter“ freigegeben und die Ordner-ID richtig?':'Abgleich nicht möglich (Internet?). Wird später wiederholt.')}
  finally{SYRUN=false}}
 function sySchedule(){if(SYSAVE||!S||!S.loc||!S.loc.gcid||!S.loc.sk||!gTok())return;clearTimeout(SYT);SYT=setTimeout(()=>syncNow(),20000)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S&&KEY&&S.loc&&S.loc.sk&&gTok()&&Date.now()-(S.loc.sat||0)>60000)syncNow()});
 IN.gfold=el=>{clearTimeout(IN.gfold.t);const v=el.value;IN.gfold.t=setTimeout(()=>gfoldSet(v),900)};
 function gfoldSet(v){const L=syLoc(),raw=String(v||'').trim(),id=gFoldId(raw);if(raw&&!id){toast('Das ist keine gültige Ordner-ID oder kein Ordner-Link');return}if((L.gfold||'')===id)return;
- ['sk','sb','sh','sl','si','gok','acct','acctT'].forEach(k=>delete L[k]);L.cs=[];SYK=null;GFOK='';if(id)L.gfold=id;else delete L.gfold;try{localStorage.removeItem('tb_gt')}catch(e){}SYSAVE=1;save();SYSAVE=0;gFlags();syStat('');toast(id?'Ordner gespeichert. Jetzt „Mit Google verbinden“ tippen.':'Ordner entfernt: Abgleich wieder über den App-Ordner des Google-Kontos.');redraw()}
+ ['sk','sb','sh','sp','sl','si','gok','acct','acctT'].forEach(k=>delete L[k]);L.cs=[];SYK=null;GFOK='';if(id)L.gfold=id;else delete L.gfold;try{localStorage.removeItem('tb_gt')}catch(e){}SYSAVE=1;save();SYSAVE=0;gFlags();syStat('');toast(id?'Ordner gespeichert. Jetzt „Mit Google verbinden“ tippen.':'Ordner entfernt: Abgleich wieder über den App-Ordner des Google-Kontos.');redraw()}
 IN.gcid=el=>{syLoc().gcid=el.value.replace(/\s+/g,'');SYSAVE=1;save();SYSAVE=0;gFlags()};
 A.gLogin=()=>gLogin();A.syNow=()=>syncNow(true);
 let SYOK=0;
