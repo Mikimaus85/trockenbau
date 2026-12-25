@@ -8,7 +8,7 @@ window.TB_VENDOR={
   street:'Auf den Hirtenwiesen 7',
   city:'63165 Mühlheim am Main',
   mail:'bojanicm041285@gmail.com',
-  phone:'',
+  phone:'01520 9028681',
   ustid:'',
   widnr:''
 };
