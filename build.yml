@@ -149,6 +149,11 @@ jobs:
           path: www
       - name: Capacitor installieren
         run: npm install --no-audit --no-fund
+      - name: Xcode 26 wählen (seit 28.04.2026 Pflicht für den App Store)
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X"; else echo "::warning::Xcode 26 fehlt auf diesem Rechner. Im Abschnitt ios bei runs-on eine neuere macOS-Version eintragen."; fi
+          xcodebuild -version
       - name: iOS-Projekt anlegen
         run: npx cap add ios
       - name: App-Symbole

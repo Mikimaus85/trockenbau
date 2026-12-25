@@ -1,10 +1,10 @@
 # Trockenbau Geldverteiler – eigenständige Version (Web, Android, iOS)
 
-Version 2.13.0 · © 2026 Miroslav Bojanic · alle Rechte vorbehalten
+Version 2.15.0 · © 2026 Miroslav Bojanic · alle Rechte vorbehalten
 
 Alle Dateien liegen **in einer Ebene ohne Unterordner**. So lassen sie sich am iPhone in einem Rutsch markieren und auf GitHub hochladen. Die Ordner, die Android und iOS brauchen, legt GitHub beim Bauen selbst an.
 
-## Dateien (23)
+## Dateien (24)
 
 | Datei | Wofür |
 |---|---|
@@ -13,6 +13,7 @@ Alle Dateien liegen **in einer Ebene ohne Unterordner**. So lassen sie sich am i
 | manifest.webmanifest | App-Name, Symbol, Teilen-Ziel |
 | anbieter.js | **deine Anbieter-Angaben** für Impressum und Datenschutz – ausfüllen! |
 | impressum.html, datenschutz.html, nutzungsbedingungen.html, support.html | öffentliche Seiten, auch als Links für App Store und Google Play |
+| werbung.html | Werbeseite mit QR-Code, Beispielrechner und Installationsanleitung (Deutsch und Serbisch) |
 | icon-1024.png, icon-512.png, icon-192.png, icon-180.png, icon-maskable-512.png, favicon-32.png | App-Symbole |
 | jspdf.umd.min.js, pdf.min.js, pdf.worker.min.js, LICENSE-jspdf.txt, LICENSE-pdfjs.txt | PDF-Programme mit Lizenz – liegen im Paket, damit die App keine fremden Server aufruft (Datenschutz) |
 | build.yml | automatischer Bau – muss nach `.github/workflows/` verschoben werden (Schritt 3) |
@@ -46,7 +47,7 @@ Kostenloses GitHub Pages gibt es nur für **öffentliche** Repositories. Die Dat
 
 ## 5. Updates
 
-Neue `index.html` hochladen (alte ersetzen) **und** in `sw.js` die Zeile `const VERSION='tbgv-2.13.0';` hochzählen (z. B. `tbgv-2.13.1`). Ohne neue VERSION behalten die Geräte die alte Fassung. Die Daten bleiben erhalten.
+Neue `index.html` hochladen (alte ersetzen) **und** in `sw.js` die Zeile `const VERSION='tbgv-2.15.0';` hochzählen (z. B. `tbgv-2.15.1`). Ohne neue VERSION behalten die Geräte die alte Fassung. Die Daten bleiben erhalten.
 
 ## 6. Android- und iOS-App bauen
 
